@@ -1207,7 +1207,7 @@ document.addEventListener("change",async e=>{
       for(let i=0;i<files.length;i++){
         modal.stage=files.length>1?`Screenshot ${i+1} of ${files.length}`:"Reading the screenshot"; renderModal();
         const txt=await ocrImage(files[i],pr=>{ if(modal?.kind==="ocr"){ modal.prog=pr; const b=document.querySelector(".pbar i"); if(b) b.style.width=Math.round(pr*100)+"%"; } });
-        names=names.concat(namesFromText(txt));
+        names=names.concat(txt);
       }
       const have=new Set(prev.split("\n").map(x=>personKey(x.replace(/\s+[1-8][.,]\d+$/,""))).filter(Boolean));
       names=names.filter(n=>{ const k=personKey(n.replace(/\s+[1-8][.,]\d+$/,"")); if(have.has(k)) return false; have.add(k); return true; });
@@ -1301,8 +1301,44 @@ async function ocrImage(file, onProg){
   for(let i=0;i<px.length;i+=4){ const y=0.299*px[i]+0.587*px[i+1]+0.114*px[i+2]; px[i]=px[i+1]=px[i+2]=y; sum+=y; }
   if(sum/(px.length/4)<128) for(let i=0;i<px.length;i+=4){ px[i]=px[i+1]=px[i+2]=255-px[i]; }
   g.putImageData(d,0,0);
-  const r=await ocrWorker.recognize(c);
-  return r.data.text||"";
+  const r=await ocrWorker.recognize(c,{},{blocks:true,text:true});
+  return namesFromOcr(r.data, c.width);
+}
+/* Use where words sit on the screen. On an OpenSports check-in list the names are in a column left of the
+   DETAILS / CHECK-IN buttons and each player ends with a MEMBER / NON-MEMBER / NEW ATTENDEE tag, so a long
+   name that wraps onto two lines is joined back up and buttons, avatars and headings are ignored. */
+const OCR_TAG=/^(non-?)?membe?r?s?$|^attendee$|^guest$|^new$|^waitlist(ed)?$/i;
+const OCR_HEAD=/^(check-?in|checked-?in|attendees|waitlist|no|shows|total|search|by|name|or|registration|option|display|settings|details|eee|ooo|see)$/i;
+function namesFromOcr(data, W){
+  const lines=[]; for(const b of data.blocks||[]) for(const p of b.paragraphs||[]) for(const l of p.lines||[]) lines.push(l);
+  if(!lines.length) return namesFromText(data.text||"");
+  const words=lines.flatMap((l,li)=>l.words.map(w=>({t:w.text,c:w.confidence,x0:w.bbox.x0,x1:w.bbox.x1,y0:w.bbox.y0,y1:w.bbox.y1,li})));
+  const search=words.find(w=>/^search$/i.test(w.t)); const top=search?search.y1:0;
+  const below=words.filter(w=>w.y0>top&&w.c>60);
+  const det=below.filter(w=>/^details$/i.test(w.t)), chk=below.filter(w=>/^h?eck-?in$|^check-?in$/i.test(w.t));
+  const tags=below.filter(w=>/^(non-?)?membe?r?$/i.test(w.t));
+  if(det.length+chk.length<2||!tags.length) return namesFromText(data.text||"");
+  // the most common left edge of the DETAILS (or CHECK-IN) buttons is where the name column ends
+  const edge=a=>{ const m={}; a.forEach(w=>{ const k=Math.round(w.x0/20); m[k]=(m[k]||0)+1; }); return 20*+Object.entries(m).sort((x,y)=>y[1]-x[1])[0][0]; };
+  const btnX=(det.length?edge(det):edge(chk))-10;
+  const tagX=Math.min(...tags.map(w=>w.x0)), left=tagX-W*0.07;
+  // one entry per screen line: name words, and whether a tag sits on it
+  const rows=lines.map((l,li)=>{ const ws=words.filter(w=>w.li===li&&w.y0>top);
+    const tag=ws.some(w=>w.c>60&&w.x0>=left&&w.x1<btnX&&OCR_TAG.test(w.t.replace(/[^A-Za-z-]/g,"")));
+    const nm=ws.filter(w=>(w.c>=60||(w.c>=40&&/^[A-Z][a-zà-ÿ'-]{2,}$/.test(w.t)))&&w.x0>=left&&w.x1<btnX-4&&!OCR_TAG.test(w.t.replace(/[^A-Za-z-]/g,""))&&!OCR_HEAD.test(w.t.replace(/[^A-Za-z-]/g,""))&&/[A-Za-zÀ-ÿ]{2,}|^[A-Z]$/.test(w.t));
+    const tw=ws.filter(w=>w.c>60&&OCR_TAG.test(w.t.replace(/[^A-Za-z-]/g,"")));
+    const by=(nm.length?nm:tw.length?tw:ws);
+    return {tag, text:nm.map(w=>w.t).join(" "), sure:nm.length>=2&&nm.every(w=>w.c>=85), y0:Math.min(...by.map(w=>w.y0)), y1:Math.max(...by.map(w=>w.y1))}; })
+    .filter(r=>r.tag||r.text).sort((a,b)=>a.y0-b.y0);
+  const out=[]; let cur=null;
+  const flush=()=>{ if(cur&&cur.text) out.push(cur.text); cur=null; };
+  for(const r of rows){
+    if(r.text){ if(cur && r.y0-cur.y1 < (cur.y1-cur.y0)*0.9) { cur.text+=" "+r.text; cur.y1=r.y1; cur.sure=cur.sure&&r.sure; } else { flush(); cur={text:r.text,y0:r.y0,y1:r.y1,sure:r.sure}; } }
+    if(r.tag) flush();
+  }
+  // A name with no tag under it is at the bottom edge: keep it only if it was read clearly (not half hidden).
+  if(cur&&cur.sure) flush();
+  return namesFromText(out.join("\n"));
 }
 const OCR_SKIP=/^(going|attending|attendees?|participants?|players?|waitlist(ed)?|wait list|paid|unpaid|host(ed)?|organi[sz]er|co-?host|admin|guest|member|members|checked in|check in|rsvp|message|chat|follow(ing)?|invite|share|join(ed)?|spots?|full|cancel(led)?|see all|view all|more|today|yesterday|reply|search|sort|filter|edit|done|back|next|events?|dupr|rating|session|ladder|pickleball|atp)$/i;
 const OCR_NOISE=/\b(am|pm|mins?|hrs?|ago|guests?|hosts?|co-?host|paid|unpaid|you|going|attending|spots?|left|remaining|waitlist(ed)?|full|joined|checked|confirmed|pending|more|others?|organi[sz]er|admin|members?|participants?|attendees?|players?|rsvp|yes|no|maybe)\b/gi;
