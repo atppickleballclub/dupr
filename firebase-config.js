@@ -1,14 +1,15 @@
-// Firebase settings for ATP DUPR Session (project: atp-sessions, shared with Kings & Queens).
+// Firebase settings for ATP DUPR Session (project: ATP Events, shared with the event sites).
 // These values are not secret: the Firestore rules decide who can change things.
 
 export const firebaseConfig = {
-  apiKey: "AIzaSyDrsz0HQYETQqgJ2xPsq7tMBAFLN8BVWdY",
-  authDomain: "atp-sessions.firebaseapp.com",
-  projectId: "atp-sessions",
-  storageBucket: "atp-sessions.firebasestorage.app",
-  messagingSenderId: "1092892280782",
-  appId: "1:1092892280782:web:b63f70a5cb90549b53cd9f"
+  apiKey: "AIzaSyAykyvBpr-3H4_gCm--8tDN2IhV-2EFfj0",
+  authDomain: "atp-events.firebaseapp.com",
+  projectId: "atp-events",
+  storageBucket: "atp-events.firebasestorage.app",
+  messagingSenderId: "273200954086",
+  appId: "1:273200954086:web:5e60331be74192b6741927"
 };
 
-// Where DUPR Session saves its data in the database.
-export const SESSION_COLLECTION = "duprsession";
+// DUPR Session's document in the "sessions" collection.
+// Settings live in sessions/dupr-session; each night in sessions/dupr-session/nights/<id>.
+export const SESSION_DOC = "dupr-session";

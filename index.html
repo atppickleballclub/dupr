@@ -407,8 +407,10 @@ async function firebaseStore(cfg){
   const V="10.12.2", base=`https://www.gstatic.com/firebasejs/${V}/`;
   const [{initializeApp},F,A]=await Promise.all([import(base+"firebase-app.js"),import(base+"firebase-firestore.js"),import(base+"firebase-auth.js")]);
   const app=initializeApp(cfg.firebaseConfig), db=F.getFirestore(app), auth=A.getAuth(app);
-  const COL=cfg.SESSION_COLLECTION||"duprsession";
-  const seriesRef=F.doc(db,COL,"series");
+  // ATP Events project: settings in sessions/<SESSION_DOC>, one document per night in sessions/<SESSION_DOC>/nights/<id>.
+  const SDOC=cfg.SESSION_DOC||"dupr-session";
+  const seriesRef=F.doc(db,"sessions",SDOC);
+  const night=id=>F.doc(db,"sessions",SDOC,"nights",id);
   let unSess=null, watchSid=null;
   F.onSnapshot(seriesRef,snap=>{
     const prevCurrent=SERIES?.current;
@@ -418,13 +420,14 @@ async function firebaseStore(cfg){
   },err=>{configError="Couldn't read the sessions from Firebase ("+(err.code||err.message)+"). Check the Firestore rules are published.";scheduleRender();});
   A.onAuthStateChanged(auth,async u=>{
     userEmail=u?.email||null; isHost=false; hostReason="";
-    if(u){ try{ const c=await F.getDoc(F.doc(db,"config","committee"));
-        const list=(c.data()?.emails||[]).map(x=>String(x).trim().toLowerCase());
-        isHost=list.includes(u.email.toLowerCase());
-        if(!isHost) hostReason=`${u.email} isn't on the committee list (Firebase → config → committee → emails).`;
-      }catch(e){ hostReason = e?.code==="permission-denied"
-          ? `${u.email} isn't on the committee list (Firebase → config → committee → emails). Emails must match exactly, in lower case.`
-          : "Couldn't check the committee list. Check your connection, and that the Firestore rules are published."; } }
+    if(u){ try{
+        // Hosts = committee (config/committee) or session hosts (config/hosts), the same check as the Firestore rules.
+        const me=u.email.toLowerCase();
+        const read=async id=>{ try{ const d=await F.getDoc(F.doc(db,"config",id)); return (d.data()?.emails||[]).map(x=>String(x).trim().toLowerCase()); }catch(e){ if(e?.code==="permission-denied") return []; throw e; } };
+        const [com,hosts]=await Promise.all([read("committee"),read("hosts")]);
+        isHost=com.includes(me)||hosts.includes(me);
+        if(!isHost) hostReason=`${u.email} isn't a session host. Ask the committee to add it to config → hosts → emails (lower case).`;
+      }catch(e){ hostReason="Couldn't check the host list. Check your connection, and that the Firestore rules are published."; } }
     scheduleRender();
   });
   return {
@@ -432,16 +435,16 @@ async function firebaseStore(cfg){
     watch(sid){
       if(sid===watchSid) return; watchSid=sid; if(unSess){unSess();unSess=null;} SESS=null;
       if(!sid){scheduleRender();return}
-      unSess=F.onSnapshot(F.doc(db,COL,sid),snap=>{SESS=snap.exists()?unpackCourts(snap.data()):null;scheduleRender();});
+      unSess=F.onSnapshot(night(sid),snap=>{SESS=snap.exists()?unpackCourts(snap.data()):null;scheduleRender();});
     },
     saveSeries:x=>F.setDoc(seriesRef,clone(x)),
-    saveSession:x=>F.setDoc(F.doc(db,COL,x.id),packCourts(x)),
+    saveSession:x=>F.setDoc(night(x.id),packCourts(x)),
     submitScore:async(sid,k,v)=>{
-      try{ await F.updateDoc(F.doc(db,COL,sid),new F.FieldPath("scores",k),v); }
+      try{ await F.updateDoc(night(sid),new F.FieldPath("scores",k),v); }
       catch(e){ throw {code:e.code==="permission-denied"?"taken":e.code}; }
     },
-    hostScore:(sid,k,v)=>F.updateDoc(F.doc(db,COL,sid),new F.FieldPath("scores",k),v?v:F.deleteField()),
-    getSession:async sid=>{const d=await F.getDoc(F.doc(db,COL,sid)); return d.exists()?unpackCourts(d.data()):null;}
+    hostScore:(sid,k,v)=>F.updateDoc(night(sid),new F.FieldPath("scores",k),v?v:F.deleteField()),
+    getSession:async sid=>{const d=await F.getDoc(night(sid)); return d.exists()?unpackCourts(d.data()):null;}
   };
 }
 
