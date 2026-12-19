@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ATP DUPR Session</title>
+<meta name="claude:search" content="Weekly pickleball DUPR session app for a club: players find their name to see their court, games and partner, enter scores, and check standings, the player list and rules. Hosts check players in from a CSV list, make courts by DUPR rating and export results for DUPR. Dark navy and lime court-side scoreboard style.">
 <meta name="description" content="Courts, scores and standings for ATP Pickleball Club DUPR sessions.">
 <meta name="theme-color" content="#06122b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,8 +23,19 @@ img{max-width:100%} [hidden]{display:none!important}
   --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
   --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
   --logo:url("data:image/webp;base64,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");
+  --lime-text:var(--lime);
   color-scheme:dark;
 }
+/* Daylight: phones and tablets go fully light; a computer keeps the dark page with white cards. */
+body.outdoor, body.daypc :is(.card,.court,.modal,.mysum,.qlist,.hist button[data-open],.empty){
+  --bg:#eef2f8; --surface:#ffffff; --sunk:#e6ecf6; --ink:#0b1730; --muted:#46557a; --line:#c6d1e5;
+  --atp:#1f5fd6; --atp-soft:#dce7fb; --gold:#7a5600; --gold-soft:#fff0bf; --red:#b3261e; --red-soft:#fde2df;
+  --up:#2c7a12; --up-soft:#dcf2d1; --lime-text:#3f6f00; color-scheme:light; color:var(--ink);
+}
+body.outdoor{background:var(--bg)}
+.daybtn{flex:none;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--sunk);color:var(--ink);font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.daybtn[aria-pressed="true"]{background:var(--lime);color:var(--on-lime);border-color:var(--lime)}
+@media (max-width:420px){.daybtn span{display:none}.daybtn{padding:6px 10px}}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -41,13 +53,21 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .pill.live{background:var(--lime);color:var(--on-lime)}
 .pill.warn{background:var(--gold-soft);color:var(--gold)}
 .brandrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:5px}
-.hostlink{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer}
-.hostlink.on{border-color:var(--lime);color:var(--lime)}
 .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 @media (max-width:520px){.tabs{gap:0;justify-content:space-between}.tabs button{padding:8px 4px 7px!important;font-size:14px!important;letter-spacing:.02em!important}}
 @media (max-width:380px){.tabs button{font-size:13px!important;padding:8px 2px 7px!important;letter-spacing:0!important}}
+.tabs.six button{letter-spacing:0!important}
+@media (max-width:440px){.tabs.six button{font-size:13px!important;padding:8px 1px 7px!important}}
+@media (max-width:380px){.tabs.six button{font-size:11.5px!important;padding:8px 0 7px!important}}
 .tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 9px 7px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);cursor:pointer;white-space:nowrap}
 .tabs button[aria-current="true"]{color:var(--ink);border-color:var(--lime)}
+/* Host-only tabs: dotted outline so everyone can tell they're not for players. */
+.tabs button.hostonly{outline:1.5px dotted var(--muted);outline-offset:-1px;border-radius:8px 8px 0 0;margin-left:2px}
+.tabs button.hostonly[aria-current="true"]{outline-color:var(--lime)}
+.tabs button.hostonly + button.hostonly{margin-left:3px}
+@media (max-width:520px){.tabs.seven button{font-size:12.5px!important;padding:8px 2px 7px!important;letter-spacing:0!important}.tabs.seven button.hostonly{padding:8px 6px 7px!important}}
+@media (max-width:440px){.tabs.seven button{font-size:11px!important;padding:8px 1px 7px!important}.tabs.seven button.hostonly{padding:8px 5px 7px!important}}
+@media (max-width:360px){.tabs.seven button{font-size:10px!important}}
 
 main{padding-block:16px 60px;display:grid;gap:16px}
 .banner{background:var(--gold-soft);color:var(--gold);border-radius:10px;padding:10px 14px;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -79,14 +99,14 @@ label.f{display:grid;gap:4px;font-size:13px;color:var(--muted)}
 .court{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .court.dim{opacity:.35}
 .court-h{display:flex;align-items:baseline;gap:8px;padding:12px 14px 8px;border-bottom:1px solid var(--line)}
-.court-h .num{font-family:var(--display);font-weight:800;font-size:30px;line-height:.9;color:var(--lime)}
+.court-h .num{font-family:var(--display);font-weight:800;font-size:30px;line-height:.9;color:var(--lime-text)}
 .court-h .lbl{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .court-h .grow{flex:1}
 .plist{list-style:none;margin:0;padding:6px 8px;display:grid;gap:2px}
 .plist li{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:7px}
 .plist li.me{background:var(--lime);color:var(--on-lime);font-weight:600}
 .plist li.me .seed,.plist li.me .dupr{color:var(--on-lime)}
-.meName{color:var(--lime);font-weight:700}
+.meName{color:var(--lime-text);font-weight:700}
 .plist li.pick{background:var(--gold-soft);box-shadow:inset 3px 0 0 var(--gold)}
 .plist .seed{font-family:var(--display);font-weight:700;color:var(--muted);width:16px;text-align:right}
 .plist .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -106,7 +126,7 @@ label.f{display:grid;gap:4px;font-size:13px;color:var(--muted)}
 .qlist{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:15;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.45);padding:4px;display:grid;max-height:320px;overflow:auto}
 .qlist button{all:unset;cursor:pointer;padding:10px 12px;border-radius:7px;font-size:15px}
 .qlist button:hover,.qlist button:focus-visible,.qlist button.first{background:var(--sunk)}
-.qlist mark{background:none;color:var(--lime);font-weight:700}
+.qlist mark{background:none;color:var(--lime-text);font-weight:700}
 .qnone{padding:10px 12px;color:var(--muted);font-size:14px}
 .game .gno{font-family:var(--display);font-weight:700;color:var(--muted);font-size:14px}
 .teams{display:grid;gap:1px;font-size:14px;min-width:0}
@@ -115,7 +135,7 @@ label.f{display:grid;gap:4px;font-size:13px;color:var(--muted)}
 .teams .t.lose{color:var(--muted)}
 .teams .sit{font-size:12px;color:var(--muted)}
 .score{display:grid;gap:1px;text-align:right;font-family:var(--display);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;line-height:1.15}
-.score .win{color:var(--lime)} .score .lose{color:var(--muted)}
+.score .win{color:var(--lime-text)} .score .lose{color:var(--muted)}
 .lockrow{display:flex;align-items:center;gap:6px;justify-content:flex-end}
 
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
@@ -160,14 +180,56 @@ td input{min-height:34px;padding:4px 8px}
 .chk .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .plan{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .plan span{font-family:var(--display);font-weight:700;background:var(--sunk);border-radius:6px;padding:3px 8px;font-size:14px}
-.plan span b{color:var(--lime)}
+.plan span b{color:var(--lime-text)}
 .grid2{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .empty{color:var(--muted);text-align:center;padding:40px 16px;border:1px dashed var(--line);border-radius:14px}
 .empty h2{font-family:var(--display);color:var(--ink);text-transform:uppercase;margin:0 0 6px}
 .hist{display:grid;gap:8px}
+.pltable td{white-space:normal}
+.pltable td.mono{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.pltable th.n,.pltable td.n{text-align:right;width:64px}
+.pltable tr.me td{background:var(--lime);color:var(--on-lime);font-weight:600}
+.missing{color:var(--gold);font-weight:600}
+.fillbtn{min-height:30px;padding:2px 10px;font-size:13px;border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+.shotrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px;padding:12px;border:1px dashed var(--line);border-radius:10px;background:var(--sunk)}
+.shotrow>div{flex:1;min-width:220px;font-size:14px;color:var(--muted)}.shotrow b{color:var(--ink)}
+.modal.wide{max-width:760px}
+.ocrgrid{display:grid;grid-template-columns:1fr 1.3fr;gap:12px}
+.ocrgrid textarea{min-height:300px;font-size:15px;line-height:1.5}
+#ocr-prev{max-height:340px;overflow:auto}
+.ocrlist{display:grid;gap:2px}.ocrrow{display:grid;grid-template-columns:1fr auto;gap:8px;padding:5px 8px;border-radius:6px;background:var(--sunk);font-size:14px;align-items:center}
+.ocrrow .n{text-align:right}.ocrrow.new{border-left:3px solid var(--gold)}
+.pbar{height:10px;border-radius:99px;background:var(--sunk);border:1px solid var(--line);overflow:hidden}.pbar i{display:block;height:100%;background:var(--lime);transition:width .2s}
+@media (max-width:620px){.ocrgrid{grid-template-columns:1fr}.ocrgrid textarea{min-height:180px}}
+.board{margin-bottom:16px}
+.bhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;justify-content:space-between;margin-bottom:10px}.bhead h2{margin:0}
+.bstats{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-bottom:14px}
+.bstat{background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:2px}
+.bstat b{font-family:var(--display);font-size:22px;line-height:1;color:var(--ink)}.bstat span{font-size:12px;color:var(--muted)}
+.bstat.ok b{color:var(--lime-text)}.bstat.warn{border-color:var(--gold);background:var(--gold-soft)}.bstat.warn b{color:var(--gold)}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.bcourt{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:8px;align-content:start;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--sunk);color:var(--ink);font:inherit}
+.bcourt:hover,.bcourt:focus-visible{border-color:var(--atp);outline:none}
+.bcourt.live{border-left:4px solid var(--lime)}.bcourt.idle{border-left:4px solid var(--gold);background:var(--gold-soft)}
+.bcourt.wait{border-left:4px solid var(--atp)}.bcourt.done{opacity:.75}
+.bh{display:flex;align-items:baseline;gap:6px}.bh .lbl{font-family:var(--display);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.bh .num{font-family:var(--display);font-weight:800;font-size:26px;line-height:.9;color:var(--lime-text)}
+.rtag{font-family:var(--display);font-weight:700;font-size:12px;padding:2px 7px;border-radius:99px;background:var(--atp-soft);color:var(--ink)}
+.bstate{font-family:var(--display);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.dots{display:flex;align-items:center;gap:5px}.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line)}
+.dots i.d{background:var(--lime);border-color:var(--lime)}.dots i.c{border-color:var(--lime);box-shadow:0 0 0 2px var(--lime-soft,transparent)}.dots .dupr{margin-left:4px;font-size:12px}
+.bnow{display:grid;gap:1px;font-size:15px;line-height:1.3}.bnow .vs{font-size:12px;color:var(--muted)}.lbl2{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.bsit{font-size:14px;color:var(--muted)}.bsit b{color:var(--ink);font-weight:600}
+.bfoot{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px}.bcourt.idle .bfoot b{color:var(--gold)}
+@media (max-width:560px){.bstats{grid-template-columns:repeat(3,1fr);gap:6px}.bstat{padding:6px 8px}.bstat b{font-size:18px}.bstat span{font-size:11px;line-height:1.2}.bgrid{grid-template-columns:1fr}}
+.peditbtn{width:34px;height:34px;display:inline-grid;place-items:center;border-radius:8px;border:1px solid var(--line);background:var(--sunk);color:var(--ink);cursor:pointer}
+.pltable td:last-child:has(.peditbtn){width:40px;padding-left:2px;padding-right:2px}
+.herey{color:var(--lime-text);font-weight:800;font-size:17px}
+.cibtn{min-height:32px;padding:2px 10px;font-size:13px;white-space:nowrap}
+.byplayer{color:var(--muted);font-size:12px}
 .rulesgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));align-items:start}
 .rules ul{margin:6px 0 0;padding-left:18px;display:grid;gap:7px;color:var(--ink)}
-.rules li::marker{color:var(--lime)}
+.rules li::marker{color:var(--lime-text)}
 .rules h2{font-size:20px}
 .courtmap{grid-column:1/-1}
 @media (min-width:900px){
@@ -198,10 +260,12 @@ td input{min-height:34px;padding:4px 8px}
 .stepper button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:24px;line-height:1;cursor:pointer}
 .stepper input{width:64px;text-align:center;font-family:var(--display);font-weight:800;font-size:28px;min-height:44px;padding:2px}
 .msg{font-size:14px;min-height:20px;margin:6px 0 10px;color:var(--muted)}
-.msg.bad{color:var(--red)} .msg.ok{color:var(--lime)}
+.msg.bad{color:var(--red)} .msg.ok{color:var(--lime-text)}
 .confirm{background:var(--gold-soft);color:var(--gold);border-radius:10px;padding:12px;margin-bottom:12px;font-size:15px}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;background:var(--lime);color:var(--on-lime);font-weight:600;padding:10px 16px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.4);max-width:calc(100% - 32px)}
-footer{color:var(--muted);font-size:13px;text-align:center;padding-block:10px 30px}
+footer{color:var(--muted);font-size:13px;text-align:center;padding-block:18px 30px;border-top:1px solid var(--line);margin-top:10px;display:grid;gap:6px}
+.linkbtn{background:none;border:0;padding:6px 4px;color:var(--ink);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.linkbtn:hover{color:var(--lime-text)}
 @media (max-width:520px){.brand h1{font-size:21px}.court-h .num{font-size:26px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
@@ -245,6 +309,11 @@ let MODE="loading", SERIES=null, SESS=null, viewSid=null;
 let isHost=false, userEmail=null, hostReason="", showLogin=false, loginMsg="";
 let tab = ls.get("ladder-tab")||"courts";
 let roundView=null, me = ls.get("ladder-me")||"", search="", hostSearch="", swapPick=null, swapMode=false;
+const isPC=()=>matchMedia("(hover: hover) and (pointer: fine)").matches;
+let dayOn=ls.get("atp-outdoor")==="1";
+function applyDay(){ document.body.classList.toggle("outdoor",dayOn&&!isPC()); document.body.classList.toggle("daypc",dayOn&&isPC()); }
+try{ matchMedia("(hover: hover) and (pointer: fine)").addEventListener("change",applyDay); }catch(e){}
+setInterval(()=>{ if(tab==="live"&&!modal&&SESS&&playing(SESS)) scheduleRender(); },30000);
 let modal=null, pendingRender=false, configError="", dateMode="today", pickDate="";
 let store=null;
 
@@ -271,6 +340,31 @@ function courtPlan(n, max){
   return {ok:true, sizes};
 }
 
+/* A player's details as shown: the host's list first, then anything the player filled in themselves (write-once). */
+function effP(s,pid){
+  const b=s.players?.[pid]||s.roster?.[pid]||{}, sd=s.selfdupr?.[pid]||{};
+  const hasR=v=>v!=null&&v!=="";
+  const ci=s.status==="checkin";
+  return {name:b.name||"Unknown", dupr:b.dupr||sd.dupr||"", rating:hasR(b.rating)?b.rating:(hasR(sd.rating)?sd.rating:null),
+          selfD:!b.dupr&&!!sd.dupr, selfR:!hasR(b.rating)&&hasR(sd.rating),
+          canFill:!s.selfdupr?.[pid]&&(!b.dupr||(ci&&!hasR(b.rating)))};
+}
+/* Who's checked in: ticked by a host, or checked themselves in by entering today's rating (unless a host unticked them). */
+function hereIds(s){
+  const R=s.roster||{}, set=new Set((s.here||[]).filter(id=>R[id])), away=new Set(s.away||[]);
+  Object.entries(s.selfdupr||{}).forEach(([id,v])=>{ if(R[id]&&v?.rating!=null&&!away.has(id)) set.add(id); });
+  return [...set];
+}
+const personKey=n=>String(n||"").trim().toLowerCase().replace(/\s+/g," ");
+/* Saved between sessions in the settings document: name, DUPR ID and last rating, used to fill in Add player and blanks in the OpenSports list. */
+function rememberPlayers(series, sess){
+  series.people=series.people||{};
+  const ids=Object.keys(sess.players&&Object.keys(sess.players).length?sess.players:(sess.roster||{}));
+  ids.forEach(id=>{ const e=effP(sess,id); if(!e.dupr) return; const k=personKey(e.name);
+    series.people[k]={name:e.name.trim(), dupr:e.dupr, rating:e.rating??(series.people[k]?.rating??null), at:sess.date}; });
+}
+const cleanDupr=v=>String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+const validDupr=v=>/^[A-Z0-9]{4,12}$/.test(v);
 function validRating(r){ return Number.isFinite(r) && r>=1 && r<=8; }
 
 function validScore(a,b,target,winBy){
@@ -362,25 +456,30 @@ function demoSeed(){
   // today: 30 checked in from the OpenSports list with this week's ratings, Round 1 under way
   const wk=[...ids.slice(0,26),...ids.slice(28,32)], roster={};
   wk.forEach((id,i)=>{ const p=clone(base[id]); p.rating=+(p.rating+(((i*29)%9)-4)*0.012).toFixed(3); roster[id]=p; });
+  // two players with no DUPR ID, so the "Add" button can be tried; everyone else is remembered for autofill
+  roster[wk[27]].dupr=""; roster[wk[29]].dupr="";
+  series.people={}; ids.forEach(id=>{ const b=base[id]; series.people[b.name.toLowerCase()]={name:b.name,dupr:b.dupr,rating:b.rating,at:lwISO}; });
   const sid="s-"+todayISO();
   const sess={id:sid,date:todayISO(),status:"checkin",roster,here:[...wk],players:{},courts:{},scores:{},target:15,winBy:2};
   makeRound1(sess,series);
-  sess.courts.r1.forEach((c,ci)=>gamesFor(c).forEach((g,gi)=>{ if(ci===3||(ci<3&&gi>1)) return; const l=((ci*5+gi+1)*53)%14; sess.scores[gkey(1,ci,gi)]=((ci+gi)%3)?{a:15,b:l}:{a:l,b:15}; }));
+  sess.courts.r1.forEach((c,ci)=>gamesFor(c).forEach((g,gi)=>{ if(ci===3||(ci<3&&gi>1)) return; const l=((ci*5+gi+1)*53)%14; const at=Date.now()-((ci<3?28:55)-gi*11+ci)*60000; sess.scores[gkey(1,ci,gi)]=((ci+gi)%3)?{a:15,b:l,at}:{a:l,b:15,at}; }));
+  sess.startedAt=Date.now()-62*60000;
   series.sessions[past.id]={date:past.date,status:"done",count:30};
   series.sessions[sid]={date:sess.date,status:"r1",count:30};
   series.current=sid;
   return {series,sess:{[sid]:sess,[past.id]:past}};
 }
 function makeRound1(sess, series){
-  const plan=courtPlan(sess.here.length, +series.maxCourts||6); if(!plan.ok) return plan;
-  sess.players={}; sess.here.forEach(p=>{const x=sess.roster?.[p]||{name:"Unknown"}; sess.players[p]={name:x.name,dupr:x.dupr||"",rating:x.rating??null};});
-  const sorted=[...sess.here].sort((a,b)=>(Number(sess.players[b].rating)||0)-(Number(sess.players[a].rating)||0)||sess.players[a].name.localeCompare(sess.players[b].name));
+  const here=hereIds(sess);
+  const plan=courtPlan(here.length, +series.maxCourts||6); if(!plan.ok) return plan;
+  sess.players={}; here.forEach(p=>{const e=effP(sess,p); sess.players[p]={name:e.name,dupr:e.dupr||"",rating:e.rating??null};});
+  const sorted=[...here].sort((a,b)=>(Number(sess.players[b].rating)||0)-(Number(sess.players[a].rating)||0)||sess.players[a].name.localeCompare(sess.players[b].name));
   const courts=[]; let k=0; plan.sizes.forEach(sz=>{courts.push(sorted.slice(k,k+sz)); k+=sz;});
   sess.courts={r1:courts}; sess.scores={}; sess.status="r1"; sess.target=+series.target||15; sess.winBy=+series.winBy||2;
   return plan;
 }
 
-const DEMO_KEY="atp-dupr-demo-v8";
+const DEMO_KEY="atp-dupr-demo-v11";
 function localStore(){
   let db=null; try{db=JSON.parse(ls.get(DEMO_KEY)||"null")}catch(e){}
   if(!db||!db.series) db=demoSeed();
@@ -394,6 +493,7 @@ function localStore(){
     watch(sid){ watchSid=sid; push(); },
     async saveSeries(x){ db.series=clone(x); persist(); push(); },
     async saveSession(x){ db.sess[x.id]=clone(x); persist(); push(); },
+    async selfDupr(sid,pid,v){ const s=db.sess[sid]; s.selfdupr=s.selfdupr||{}; if(s.selfdupr[pid]) throw {code:"taken"}; s.selfdupr[pid]=v; persist(); push(); },
     async submitScore(sid,k,v){ const s=db.sess[sid]; if(s.scores[k]) throw {code:"taken"}; s.scores[k]=v; persist(); push(); },
     async hostScore(sid,k,v){ const s=db.sess[sid]; if(v) s.scores[k]=v; else delete s.scores[k]; persist(); push(); },
     async getSession(sid){ return clone(db.sess[sid]||null); },
@@ -439,6 +539,7 @@ async function firebaseStore(cfg){
     },
     saveSeries:x=>F.setDoc(seriesRef,clone(x)),
     saveSession:x=>F.setDoc(night(x.id),packCourts(x)),
+    selfDupr:async(sid,pid,v)=>{ try{ await F.updateDoc(night(sid),new F.FieldPath("selfdupr",pid),v); }catch(e){ throw {code:e.code==="permission-denied"?"taken":e.code}; } },
     submitScore:async(sid,k,v)=>{
       try{ await F.updateDoc(night(sid),new F.FieldPath("scores",k),v); }
       catch(e){ throw {code:e.code==="permission-denied"?"taken":e.code}; }
@@ -465,24 +566,25 @@ function render(){
 function header(){
   const s=SESS, st=s?.status;
   const status = !s ? "" : st==="checkin"?`<span class="pill warn">Check-in</span>`:st==="done"?`<span class="pill">Final</span>`:(()=>{ const o=courtsOf(s,2).filter(Boolean).length, n=s.courts?.r1?.length||0; return o===0?`<span class="pill live">Round 1 live</span>`:o===n?`<span class="pill live">Round 2 live</span>`:`<span class="pill live">Round 2 · ${o}/${n} courts</span>`; })();
-  const tabs=[["courts","Courts"],["standings","Standings"],["rules","Rules"],["history","History"]];
-  if(isHost) tabs.push(["host","Host"]);
+  const tabs=[["courts","Courts"],["standings","Standings"],["players","Players"],["rules","Rules"],["history","History"]];
+  if(isHost) tabs.push(["live","Live"],["host","Setup"]);
   return `<header class="top"><div class="wrap">
     <div class="brand"><div class="logo" role="img" aria-label="ATP Pickleball Club"></div>
       <div class="grow"><h1>ATP ${esc(SERIES?.name||"DUPR Session")}</h1>
-      <div class="sub">${s?esc(fmtDate(s.date)):""}${SERIES?.venue?" · "+esc(SERIES.venue):""}</div><div class="brandrow">${status}<button class="hostlink ${isHost?"on":""}" data-act="${isHost?"logout":"showLogin"}">${isHost?"Host · Log out":"Host login"}</button></div></div>
+      <div class="sub">${s?esc(fmtDate(s.date)):""}${SERIES?.venue?" · "+esc(SERIES.venue):""}</div>${status?`<div class="brandrow">${status}</div>`:""}</div>
+      <button class="daybtn" data-act="daylight" aria-pressed="${dayOn}" title="${dayOn?"Switch to night view":"Switch to daylight view"}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">${dayOn?`<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>`:`<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>`}</svg><span>${dayOn?"Night":"Daylight"}</span></button>
 </div>
-    <nav class="tabs" aria-label="Sections">${tabs.map(([k,l])=>`<button data-tab="${k}" aria-current="${tab===k}">${l}</button>`).join("")}</nav>
+    <nav class="tabs ${tabs.length>5?"six":""} ${tabs.length>6?"seven":""}" aria-label="Sections">${tabs.map(([k,l])=>`<button data-tab="${k}" aria-current="${tab===k}" ${k==="live"||k==="host"?`class="hostonly" title="Hosts only"`:""}>${l}</button>`).join("")}</nav>
   </div></header>`;
 }
 
 function view(){
   if(configError) return header()+`<main class="wrap"><div class="banner">${esc(configError)}</div></main>`;
   if(MODE==="loading") return `<main class="wrap"><div class="empty"><h2>Loading…</h2></div></main>`;
-  if(tab==="host"&&!isHost) tab="courts";
+  if((tab==="host"||tab==="live")&&!isHost) tab="courts";
   let body="";
   const banners=[];
-  if(MODE==="demo") banners.push(`<div class="banner info"><span class="grow"><b>Demo mode.</b> Sample players, saved only in this browser. 30 checked in from an OpenSports list. Courts 5 and 6 have finished Round 1, so Round 2 Court 6 is already open. Last week's session is under History. Tap Host login (under the title) with the password <b>demo</b>.</span><button class="btn small" data-act="demoReset">Reset demo</button></div>`);
+  if(MODE==="demo") banners.push(`<div class="banner info"><span class="grow"><b>Demo mode.</b> Sample players, saved only in this browser. 30 checked in from an OpenSports list. Courts 5 and 6 have finished Round 1, so Round 2 Court 6 is already open. Last week's session is under History. Tap <b>Try check-in</b> to see how players check themselves in by entering their rating. Tap Host log in at the bottom of the page with the password <b>demo</b>.</span><span class="row" style="gap:6px"><button class="btn small" data-act="demoCheckin">Try check-in</button><button class="btn small" data-act="demoReset">Reset demo</button></span></div>`);
   if(SESS && SERIES && viewSid!==SERIES.current) banners.push(`<div class="banner"><span class="grow">Viewing a past session: ${esc(fmtDate(SESS.date))}.</span><button class="btn small" data-act="toCurrent">Back to current session</button></div>`);
   if(!SERIES){
     body = isHost ? `<div class="empty"><h2>Set up DUPR Sessions</h2><p>This sets up the player list and settings. You only do this once.</p><button class="btn primary" data-act="createSeries">Set it up</button></div>`
@@ -490,11 +592,15 @@ function view(){
   } else if(tab==="courts") body=courtsView();
   else if(tab==="standings") body=standingsView();
   else if(tab==="rules") body=rulesView();
+  else if(tab==="players") body=playersView();
   else if(tab==="history") body=historyView();
   else if(tab==="host") body=hostView();
+  else if(tab==="live") body=liveView();
   return header()+`<main class="wrap">${banners.join("")}${body}</main>
-   <footer class="wrap">ATP Pickleball Club
-   ${MODE==="live"&&userEmail?` · Logged in as ${esc(userEmail)}`:""}</footer>`;
+   <footer class="wrap"><div>ATP Pickleball Club</div>
+   <div class="foot-login">${isHost
+     ? `${MODE==="live"&&userEmail?`Logged in as ${esc(userEmail)} · `:"Logged in as host · "}<button class="linkbtn" data-act="logout">Log out</button>`
+     : `${MODE==="live"&&userEmail?`${esc(userEmail)} · `:""}<button class="linkbtn" data-act="showLogin">Host log in</button>`}</div></footer>`;
 }
 
 const searchIcon=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`;
@@ -506,8 +612,8 @@ function noSession(){
 
 function courtsView(){
   const s=SESS; if(!s) return noSession();
-  if(s.status==="checkin"){ const names=(s.here||[]).map(id=>s.roster?.[id]?.name).filter(Boolean).sort((a,b)=>a.localeCompare(b));
-    return `<div class="empty"><h2>Check-in under way</h2><p>${names.length} players checked in. Courts appear here when the host makes them.</p>${names.length?`<p style="max-width:560px;margin:10px auto 0">${names.map(esc).join(" · ")}</p>`:""}</div>`; }
+  if(s.status==="checkin"){ const names=hereIds(s).map(id=>s.roster?.[id]?.name).filter(Boolean).sort((a,b)=>a.localeCompare(b));
+    return `<div class="empty"><h2>Check-in under way</h2><p>${names.length} players checked in. To check in, go to the <b>Players</b> tab, find your name and enter today's DUPR rating. Courts appear here when the host makes them.</p><button class="btn primary" data-tab="players">Check in</button>${names.length?`<p style="max-width:560px;margin:10px auto 0">${names.map(esc).join(" · ")}</p>`:""}</div>`; }
   const q=search.trim().toLowerCase();
   const matchPid = q? Object.keys(s.players).filter(p=>s.players[p].name.toLowerCase().includes(q))
       .sort((a,b)=>{ const A=s.players[a].name.toLowerCase(), B=s.players[b].name.toLowerCase(); return (B.startsWith(q)-A.startsWith(q))||A.localeCompare(B); }) : [];
@@ -682,6 +788,35 @@ function rulesView(){
     `Results can take a little while to show in your DUPR app.`])}
   </div>`;
 }
+let plSearch="", plSort="name";
+function playersView(){
+  const s=SESS; if(!s) return noSession();
+  const ci = s.status==="checkin";
+  // During check-in: everyone on this week's list. After: the players on court.
+  const ids = ci ? Object.keys(s.roster||{}) : Object.keys(s.players||{});
+  const here=new Set(ci?hereIds(s):ids);
+  const q=plSearch.trim().toLowerCase();
+  const all=ids.map(id=>[id,effP(s,id)]);
+  let rows=all.filter(([,p])=>!q||p.name.toLowerCase().includes(q)||String(p.dupr||"").toLowerCase().includes(q));
+  rows.sort(plSort==="rating"?(a,b)=>(Number(b[1].rating)||0)-(Number(a[1].rating)||0)||a[1].name.localeCompare(b[1].name):(a,b)=>a[1].name.localeCompare(b[1].name));
+  if(!all.length) return `<div class="empty"><h2>No players yet</h2><p>The list appears once the host loads this week's players.</p></div>`;
+  const open = s.status!=="done";
+  const idCell=(id,p)=>p.dupr?esc(p.dupr)+(p.selfD?` <span class="byplayer" title="Added by the player">✎</span>`:""):(open&&p.canFill?`<button class="btn small fillbtn" data-selfadd="${id}">Add</button>`:`<span class="missing">Missing</span>`);
+  const rCell=(id,p)=>p.rating!=null?rating(p.rating)+(p.selfR?` <span class="byplayer" title="Entered by the player">✎</span>`:""):(ci&&p.canFill?`<button class="btn small primary cibtn" data-selfadd="${id}">Check in</button>`:`<span class="missing">${ci?"Ask host":"Missing"}</span>`);
+  const nHere=here.size;
+  return `${ci?`<div class="banner info"><span class="grow"><b>Check in for today:</b> find your name and tap <b>Check in</b>, then enter your current DUPR doubles rating from the DUPR app. Once saved, only a host can change it.</span></div>`:""}
+    <div class="toolbar">
+      <div class="search">${searchIcon}<input id="plq" type="text" placeholder="Find your name" value="${esc(plSearch)}" autocomplete="off" aria-label="Search players"></div>
+      <div class="seg" role="group" aria-label="Sort"><button data-plsort="name" aria-pressed="${plSort==="name"}">A–Z</button><button data-plsort="rating" aria-pressed="${plSort==="rating"}">Rating</button></div>
+    </div>
+    <section class="card plcard">
+      <p style="margin:0 0 8px">${ci?`<b>${nHere}</b> of ${all.length} checked in.`:`${all.length} players this session. Check your DUPR ID and rating. If something's wrong, tell the host.`}</p>
+      <div class="tablewrap"><table class="pltable"><thead><tr><th>Player</th><th>DUPR ID</th><th class="n">Rating</th>${ci?`<th class="n">Here</th>`:""}${isHostLike()?`<th></th>`:""}</tr></thead><tbody>
+      ${rows.map(([id,p])=>`<tr class="${id===me?"me":""}"><td>${esc(p.name)}</td><td class="mono">${idCell(id,p)}</td><td class="n">${rCell(id,p)}</td>${ci?`<td class="n">${here.has(id)?`<span class="herey" aria-label="Checked in">✓</span>`:`<span class="dupr">—</span>`}</td>`:""}${isHostLike()?`<td class="n"><button class="peditbtn" data-pedit="${id}" aria-label="Edit ${esc(p.name)}" title="Edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></td>`:""}</tr>`).join("")||`<tr><td colspan="5" class="dupr">No players match. If you're not on the list, tell the host.</td></tr>`}
+      </tbody></table></div>
+      ${all.some(([,p])=>p.selfD||p.selfR)?`<p class="dupr" style="margin:8px 0 0">✎ = entered by the player.</p>`:""}
+    </section>`;
+}
 function historyView(){
   const list=Object.entries(SERIES.sessions||{}).sort((a,b)=>b[1].date.localeCompare(a[1].date)||b[0].localeCompare(a[0]));
   if(!list.length) return `<div class="empty"><h2>No sessions yet</h2><p>Every session is kept here once it's run.</p></div>`;
@@ -694,6 +829,69 @@ function hostLoginCard(){
   if(userEmail&&!isHost) return `<div class="banner">${esc(hostReason)}</div>`;
   if(!showLogin) return `<div class="row" style="justify-content:center;margin-top:10px"><button class="btn primary" data-act="showLogin">Committee login</button></div>`;
   return "";
+}
+/* Host "at a glance" board: every court, which round and game it's on, who's playing now. */
+const IDLE_MIN=20;
+const ago=ms=>{ const m=Math.max(0,Math.round(ms/60000)); return m<1?"just now":m<60?`${m} min ago`:`${Math.floor(m/60)} h ${m%60} min ago`; };
+function boardCourt(s,ci){
+  const n=s.courts.r1.length, r2c=courtsOf(s,2)[ci];
+  const r = r2c ? 2 : 1, court = r===2 ? r2c : s.courts.r1[ci];
+  const games=gamesFor(court), done=games.map((g,gi)=>s.scores?.[gkey(r,ci,gi)]);
+  const nd=done.filter(Boolean).length, next=done.findIndex(x=>!x);
+  const times=Object.entries(s.scores||{}).filter(([k])=>new RegExp(`^r[12]_c${ci+1}_g`).test(k)).map(([,v])=>v.at||0).filter(Boolean);
+  const last=times.length?Math.max(...times):0;
+  const since = last||s.startedAt||0;
+  let state, tone="", body="";
+  if(next>=0){
+    const g=games[next];
+    state=`Game ${next+1} of ${games.length}`; tone="live";
+    body=`<div class="bnow"><span class="lbl2">On court</span><div>${g.a.map(p=>esc(pName(s,p))).join(" & ")}</div><div class="vs">v</div><div>${g.b.map(p=>esc(pName(s,p))).join(" & ")}</div></div>
+      ${g.sit?`<div class="bsit">Sitting out: <b>${esc(pName(s,g.sit))}</b></div>`:""}`;
+    if(since && Date.now()-since>IDLE_MIN*60000 && s.status!=="done") tone="idle";
+  } else if(r===1){
+    const wait=[...new Set([ci-1,ci,ci+1].filter(k=>k>=0&&k<n).flatMap(k=>waitingOn(s,k)))].sort((a,b)=>a-b);
+    state="Round 1 done"; tone="wait";
+    body=`<div class="bsit">${wait.length?`Players waiting for ${listCourts(wait)} to finish before Round 2.`:"Round 2 opening…"}</div>`;
+  } else { state="All done"; tone="done"; const top=courtStandings(s,2,ci)[0]; body=`<div class="bsit">Top of the court: <b>${esc(pName(s,top.pid))}</b> (${top.w} wins)</div>`; }
+  const dots=games.map((g,gi)=>`<i class="${done[gi]?"d":gi===next?"c":""}" title="Game ${gi+1}${done[gi]?` · ${done[gi].a}–${done[gi].b}`:""}"></i>`).join("");
+  return `<button class="bcourt ${tone}" data-goto="${ci}" data-gr="${r}" aria-label="Court ${ci+1}, Round ${r}, ${state}">
+    <div class="bh"><span class="lbl">Court</span><span class="num">${ci+1}</span><span class="rtag">R${r}</span><span class="grow"></span><span class="bstate">${state}</span></div>
+    <div class="dots">${dots}<span class="dupr">${nd}/${games.length}</span></div>
+    ${body}
+    <div class="bfoot">${tone==="idle"?`<b>No score for ${ago(Date.now()-since).replace(" ago","")}. Check on this court.</b>`:last?`Last score ${ago(Date.now()-last)}`:since?`Started ${ago(Date.now()-since)} · no scores yet`:"No scores yet"}</div>
+  </button>`;
+}
+function liveBoard(s){
+  const n=s.courts.r1.length, p1=roundComplete(s,1), p2=roundComplete(s,2), open2=courtsOf(s,2).filter(Boolean).length;
+  const done2=courtsOf(s,2).filter((c,k)=>c&&gamesFor(c).every((g,gi)=>s.scores?.[gkey(2,k,gi)])).length;
+  const pids=Object.keys(s.players||{}), noId=pids.filter(id=>!effP(s,id).dupr).length;
+  const idle=[...Array(n).keys()].map(ci=>boardCourt(s,ci)).filter(h=>h.includes('class="bcourt idle"')).length;
+  const stat=(v,l,tone="")=>`<div class="bstat ${tone}"><b>${v}</b><span>${l}</span></div>`;
+  const allAt=Object.values(s.scores||{}).map(v=>v.at||0).filter(Boolean);
+  const elapsed=s.startedAt?Math.round((Date.now()-s.startedAt)/60000):null;
+  const perGame = allAt.length>1 && elapsed ? Math.round(elapsed/Math.max(1,(p1.done+p2.done)/n)) : null;
+  return `<section class="card board"><div class="bhead"><h2>Courts at a glance</h2><span class="dupr">Updates live · tap a court to open it</span></div>
+    <div class="bstats">
+      ${stat(`${p1.done}/${p1.total}`,"Round 1 games",p1.complete?"ok":"")}
+      ${stat(`${open2}/${n}`,"Round 2 courts open")}
+      ${stat(`${p2.done}/${p2.total||"—"}`,"Round 2 games",p2.complete?"ok":"")}
+      ${stat(`${done2}/${n}`,"Courts finished",done2===n?"ok":"")}
+      ${stat(pids.length,"Players")}
+      ${elapsed!=null?stat(elapsed<60?`${elapsed}m`:`${Math.floor(elapsed/60)}h ${elapsed%60}m`,"Since courts made"):""}
+      ${perGame?stat(`~${perGame}m`,"Per game, per court"):""}
+      ${stat(noId,"Missing DUPR IDs",noId?"warn":"ok")}
+      ${idle?stat(idle,`Quiet ${IDLE_MIN}+ min`,"warn"):""}
+    </div>
+    <div class="bgrid">${[...Array(n).keys()].map(ci=>boardCourt(s,ci)).join("")}</div>
+  </section>`;
+}
+function liveView(){
+  const s=SESS;
+  if(!s) return `<div class="empty"><h2>No session running</h2><p>Start a session on the Setup tab.</p></div>`;
+  if(viewSid!==SERIES.current) return `<div class="empty"><h2>Past session</h2><p>The live view is for the current session.</p><button class="btn" data-act="toCurrent">Back to current session</button></div>`;
+  if(s.status==="checkin") return `<div class="empty"><h2>Check-in in progress</h2><p>Courts show here once Round 1 courts are made on the Setup tab.</p></div>`;
+  if(s.status==="done") return `<div class="empty"><h2>Session finished</h2><p>Final results are on the Courts and Standings tabs.</p></div>`;
+  return liveBoard(s);
 }
 function hostView(){
   const s=SESS;
@@ -731,33 +929,35 @@ function hostView(){
 }
 
 function checkinCard(s){
-  const here=new Set(s.here||[]);
+  const here=new Set(hereIds(s));
   const q=hostSearch.trim().toLowerCase();
   const R=s.roster||{};
   const ps=Object.entries(R).sort((a,b)=>a[1].name.localeCompare(b[1].name));
   const shown=ps.filter(([,p])=>!q||p.name.toLowerCase().includes(q)||String(p.dupr||"").toLowerCase().includes(q));
   const plan=courtPlan(here.size,+SERIES.maxCourts||6);
-  const noRating=[...here].filter(id=>!validRating(Number(R[id]?.rating))).map(id=>R[id]?.name).filter(Boolean);
-  const noId=[...here].filter(id=>!R[id]?.dupr).map(id=>R[id]?.name).filter(Boolean);
+  const noRating=[...here].filter(id=>R[id]&&!validRating(Number(effP(s,id).rating))).map(id=>R[id].name);
+  const noId=[...here].filter(id=>R[id]&&!effP(s,id).dupr).map(id=>R[id].name);
   return `<section class="card"><h2>Check-in · ${esc(shortDate(s.date))}</h2>
     <h3 style="margin-top:6px">1. This week's OpenSports list</h3>
-    <p>Export the attendee list from the OpenSports event (with the DUPR ID and DUPR rating questions) and load it here. Everyone on it is checked in with the rating they entered. Loading a list replaces this week's list.</p>
+    <p>Export the attendee list from the OpenSports event and load it here. It sets up this week's list of names and DUPR IDs. Ratings start blank every session: <b>each player checks in by entering today's rating on the Players tab.</b> Loading a list replaces this week's list.</p>
     <div class="row"><label class="btn small" for="csvFile" style="cursor:pointer">Choose CSV file</label><input id="csvFile" type="file" accept=".csv,text/csv,text/plain" hidden><span class="dupr">or paste it below</span></div>
     <textarea id="csvWeek" data-keep placeholder="First Name,Last Name,DUPR ID,DUPR Rating" style="margin-top:8px"></textarea>
-    <div class="row" style="margin-top:8px"><button class="btn primary small" data-act="csvWeek">Check in this list</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn primary small" data-act="csvWeek">Load this list</button></div>
+    <div class="shotrow"><div><b>No CSV? Use a screenshot.</b> Take a screenshot of the names (the OpenSports attendee list, a group chat, a sign-up sheet) and the app reads them. Names it knows from earlier sessions get their DUPR ID filled in.</div>
+      <label class="btn small" for="shotFile" style="cursor:pointer">Choose screenshot</label><input id="shotFile" type="file" accept="image/*" multiple hidden></div>
     <h3>2. Check who's here</h3>
-    <p>Everyone on this week's list starts ticked. Tap anyone who hasn't turned up to untick them. You can fix a rating or DUPR ID here.</p>
+    <p>Players are ticked when they enter their rating. You can tick someone yourself (and type their rating), or untick anyone who hasn't turned up.</p>
     <div class="plan"><span><b>${here.size}</b> here</span>${plan.ok?plan.sizes.map((z,i)=>`<span>Ct ${i+1}: <b>${z}</b></span>`).join(""):""}</div>
     ${plan.ok?"":`<div class="banner">${esc(plan.why)}</div>`}
-    ${noRating.length?`<div class="banner">No DUPR rating for: ${noRating.map(esc).join(", ")}. They'll be placed on the bottom court. Type it in next to their name.</div>`:""}
+    ${noRating.length?`<div class="banner">Ticked but no rating: ${noRating.map(esc).join(", ")}. They'll be placed on the bottom court. Type it in next to their name.</div>`:""}
     ${noId.length?`<div class="banner">No DUPR ID for: ${noId.map(esc).join(", ")}. Their games can't be uploaded to DUPR until it's added next to their name.</div>`:""}
     <div class="row" style="margin:10px 0"><label class="search" style="max-width:none">${searchIcon}<input id="hq" type="search" placeholder="Search players" value="${esc(hostSearch)}" autocomplete="off" aria-label="Search players"></label>
     <button class="btn small" data-act="allOn">Tick all</button><button class="btn small" data-act="allOff">Clear all</button></div>
     <div class="checkin">${shown.map(([id,p])=>`<div class="chkrow"><button class="chk" data-here="${id}" aria-pressed="${here.has(id)}"><span class="box">${here.has(id)?"✓":""}</span><span class="nm">${esc(p.name)}</span></button>
       ${p.dupr?"":`<input id="rd-${id}" class="rin" data-keep data-rf="dupr" data-rid="${id}" type="text" placeholder="DUPR ID" aria-label="DUPR ID for ${esc(p.name)}">`}
-      <input id="rr-${id}" class="rin" data-keep data-rf="rating" data-rid="${id}" type="text" inputmode="decimal" value="${p.rating??""}" placeholder="Rating" aria-label="DUPR rating for ${esc(p.name)}"></div>`).join("")||`<p class="dupr">${ps.length?"No players match.":"No players yet. Load this week's OpenSports list above."}</p>`}</div>
+      <input id="rr-${id}" class="rin" data-keep data-rf="rating" data-rid="${id}" type="text" inputmode="decimal" value="${effP(s,id).rating??""}" placeholder="Rating" aria-label="DUPR rating for ${esc(p.name)}"></div>`).join("")||`<p class="dupr">${ps.length?"No players match.":"No players yet. Load this week's OpenSports list above."}</p>`}</div>
     <h3>Add player</h3>
-    <form id="addHere" class="grid2"><label class="f">Name<input id="ah-n" data-keep type="text" required></label><label class="f">DUPR ID<input id="ah-d" data-keep type="text"></label><label class="f">DUPR rating<input id="ah-r" data-keep type="number" step="0.001" min="1" max="8"></label><button class="btn" type="submit" style="align-self:end">Add &amp; check in</button></form>
+    <form id="addHere" class="grid2"><label class="f" style="position:relative">Name<input id="ah-n" data-keep type="text" autocomplete="off" required placeholder="Start typing a name"><div id="ah-list"></div></label><label class="f">DUPR ID<input id="ah-d" data-keep type="text"></label><label class="f">DUPR rating<input id="ah-r" data-keep type="number" step="0.001" min="1" max="8"></label><button class="btn" type="submit" style="align-self:end">Add &amp; check in</button></form>
     <div class="row" style="margin-top:14px"><button class="btn primary" data-act="makeCourts" ${plan.ok?"":"disabled"}>Make Round 1 courts</button><button class="btn danger small" data-act="cancelNight">Cancel this session</button></div>
   </section>`;
 }
@@ -772,7 +972,10 @@ function settingsCard(){
       <label class="f">Games to<input id="st-target" data-keep type="number" min="5" max="21" value="${S.target}"></label>
       <label class="f">Win by<input id="st-winby" data-keep type="number" min="1" max="2" value="${S.winBy}"></label>
       <button class="btn primary" type="submit" style="align-self:end">Save settings</button>
-    </form><p class="dupr" style="margin-top:10px">Changes to games-to and win-by apply from the next session.</p></section>`;
+    </form><p class="dupr" style="margin-top:10px">Changes to games-to and win-by apply from the next session.</p>
+    <h3>Saved players</h3>
+    <p style="margin:0 0 8px">${Object.keys(S.people||{}).length} players saved (name, DUPR ID and last rating). They fill in Add player and any blank DUPR IDs in the OpenSports list. Players are saved when courts are made and when a session finishes.</p>
+    ${Object.keys(S.people||{}).length?`<button class="btn small danger" data-act="clearPeople">Clear saved players</button>`:""}</section>`;
 }
 
 /* ---------- modals ---------- */
@@ -781,10 +984,42 @@ function renderModal(){
   if(!modal){ el.innerHTML=""; return; }
   if(modal.kind==="score") el.innerHTML=scoreModal();
   else if(modal.kind==="text") el.innerHTML=`<div class="modal-bg" data-close><div class="modal wide" role="dialog" aria-modal="true"><h2>${esc(modal.title)}</h2><p class="muted">${esc(modal.note||"")}</p><textarea id="mtext" readonly style="min-height:260px">${esc(modal.text)}</textarea><div class="row" style="margin-top:10px"><button class="btn primary" data-act="copyText">Copy</button><button class="btn" data-act="downloadText">Download CSV</button><button class="btn ghost" data-act="closeModal">Close</button></div></div></div>`;
+  else if(modal.kind==="self") el.innerHTML=selfModal();
+  else if(modal.kind==="pedit") el.innerHTML=peditModal();
+  else if(modal.kind==="ocr") el.innerHTML=ocrModal();
   else if(modal.kind==="login") el.innerHTML=`<div class="modal-bg" data-close><div class="modal" role="dialog" aria-modal="true"><h2>Host login</h2><p class="muted">${MODE==="demo"?"Demo: use any email and the password <b>demo</b>.":"For committee members running the session."}</p>
     <form id="loginForm" novalidate style="display:grid;gap:10px"><label class="f">Email<input id="lg-email" data-keep type="email" autocomplete="username" ${MODE==="demo"?'placeholder="Any email, or leave blank"':""}></label><label class="f">Password<input id="lg-pass" data-keep type="password" autocomplete="current-password" required></label>
     <div class="msg ${loginMsg&&/match|Couldn/.test(loginMsg)?"bad":""}">${esc(loginMsg)}</div>
     <div class="row"><button class="btn primary" type="submit">Log in</button><button class="btn ghost" type="button" data-act="forgot">Forgot password</button><button class="btn ghost" type="button" data-act="closeModal">Cancel</button></div></form></div></div>`;
+}
+function peditModal(){
+  const m=modal, s=SESS, played=s.status!=="checkin";
+  return `<div class="modal-bg" data-close><div class="modal" role="dialog" aria-modal="true"><h2>Edit player</h2>
+    <form id="peditForm" novalidate style="display:grid;gap:10px">
+      <label class="f">Name<input id="pe-n" data-keep type="text" autocomplete="off" value="${esc(m.n)}"></label>
+      <label class="f">DUPR ID<input id="pe-d" data-keep type="text" autocomplete="off" autocapitalize="characters" value="${esc(m.d)}" placeholder="Leave blank if unknown"></label>
+      <label class="f">DUPR rating<input id="pe-r" data-keep type="text" inputmode="decimal" autocomplete="off" value="${esc(m.r)}" placeholder="Leave blank if unknown"></label>
+      ${played&&s.status!=="done"?`<p class="dupr" style="margin:0">Courts are already made, so a new rating won't move anyone this session. The name and DUPR ID update everywhere, including the DUPR export.</p>`:""}
+      ${s.status==="done"?`<p class="dupr" style="margin:0">This session is finished. Changes still update the DUPR export.</p>`:""}
+      <div class="msg bad">${esc(m.err||"")}</div>
+      <div class="row"><button class="btn primary" type="submit" ${m.busy?"disabled":""}>${m.busy?"Saving…":"Save"}</button><button class="btn ghost" type="button" data-act="closeModal">Cancel</button></div>
+    </form></div></div>`;
+}
+function selfModal(){
+  const m=modal, s=SESS, p=effP(s,m.pid);
+  const needD=!p.dupr, needR=p.rating==null&&s.status==="checkin";
+  if(m.confirm) return `<div class="modal-bg"><div class="modal" role="dialog" aria-modal="true"><h2>Check your details</h2>
+    <div class="confirm"><b>${esc(p.name)}</b><br>${needD&&m.d?`DUPR ID: <b>${esc(m.d||"—")}</b><br>`:""}${needR?`DUPR rating: <b>${m.r?Number(m.r).toFixed(3):"—"}</b><br>`:""}${needR?"Saving checks you in. ":""}Once saved, you can't change it. Only a host can.</div>
+    <div class="msg bad">${esc(m.err||"")}</div>
+    <div class="row"><button class="btn primary" data-act="selfSave" ${m.busy?"disabled":""}>${m.busy?"Saving…":needR?"Save & check in":"Save"}</button><button class="btn ghost" data-act="selfBack">Back</button></div></div></div>`;
+  return `<div class="modal-bg" data-close><div class="modal" role="dialog" aria-modal="true"><h2>${needR?"Check in":"Add your DUPR ID"}</h2>
+    <p class="muted">${esc(p.name)} · ${needR?"enter today's DUPR doubles rating from the DUPR app. Saving it checks you in.":"copy it from your profile in the DUPR app."}</p>
+    <form id="selfForm" novalidate style="display:grid;gap:10px">
+      ${needD?`<label class="f">DUPR ID${needR?" (if you know it)":""}<input id="sf-d" data-keep type="text" autocomplete="off" autocapitalize="characters" value="${esc(m.d||"")}" placeholder="e.g. 4K9XJ2"></label>`:""}
+      ${needR?`<label class="f">DUPR doubles rating<input id="sf-r" data-keep type="text" inputmode="decimal" autocomplete="off" value="${esc(m.r||"")}" placeholder="e.g. 3.847"></label>`:""}
+      <div class="msg bad">${esc(m.err||"")}</div>
+      <div class="row"><button class="btn primary" type="submit">Next</button><button class="btn ghost" type="button" data-act="closeModal">Cancel</button></div>
+    </form></div></div>`;
 }
 function scoreModal(){
   const m=modal, s=SESS; const g=gamesFor(courtsOf(s,m.r)[m.ci]||[])[m.gi]; if(!g){ modal=null; return ""; }
@@ -816,7 +1051,7 @@ function scoreModal(){
    ====================================================================== */
 async function saveSeries(mut){ const x=clone(SERIES||SERIES_DEFAULT); mut(x); try{ await store.saveSeries(x); }catch(e){ toast(e.code==="permission-denied"?"Your login can't make changes.":"Couldn't save. Check your connection."); } }
 async function saveSession(mut){ const x=clone(SESS); mut(x); try{ await store.saveSession(x); }catch(e){ toast(e.code==="permission-denied"?"Your login can't make changes.":"Couldn't save. Check your connection."); throw e; } }
-const sessSummary = x=>({date:x.date,status:x.status,count:(x.status==="checkin"?(x.here||[]).length:Object.keys(x.players||{}).length)});
+const sessSummary = x=>({date:x.date,status:x.status,count:(x.status==="checkin"?hereIds(x).length:Object.keys(x.players||{}).length)});
 async function saveBoth(mutSess){
   const x=clone(SESS); mutSess(x);
   await store.saveSession(x);
@@ -835,13 +1070,20 @@ document.addEventListener("click",async e=>{
   if(t.matches("[data-close]")){ modal=null; renderModal(); return; }
   const d=t.dataset;
   if(d.tab){ tab=d.tab; ls.set("ladder-tab",tab); swapMode=false; swapPick=null; render(); window.scrollTo(0,0); return; }
+  if(d.person){ const p=SERIES.people?.[d.person]; if(p){ $("#ah-n").value=p.name; $("#ah-d").value=p.dupr||""; const r=$("#ah-r"); if(r){ r.value=""; r.placeholder=p.rating!=null?`Last: ${Number(p.rating).toFixed(3)}`:"Rating"; r.focus(); } } $("#ah-list").innerHTML=""; return; }
+  if(d.goto!=null&&t.closest(".bcourt")){ tab="courts"; ls.set("ladder-tab",tab); roundView=+d.gr; render(); setTimeout(()=>document.querySelector(`.court[aria-label="Court ${+d.goto+1}"]`)?.scrollIntoView({behavior:"smooth",block:"start"}),30); return; }
+  if(d.pedit&&isHostLike()){ const e=effP(SESS,d.pedit); modal={kind:"pedit",pid:d.pedit,n:e.name,d:e.dupr||"",r:e.rating!=null?Number(e.rating).toFixed(3):""}; renderModal(); setTimeout(()=>$("#pe-n")?.focus(),0); return; }
+  if(d.selfadd){ modal={kind:"self",pid:d.selfadd,d:"",r:""}; renderModal(); setTimeout(()=>($("#sf-d")||$("#sf-r"))?.focus(),0); return; }
+  if(d.plsort){ plSort=d.plsort; render(); return; }
   if(d.round){ roundView=+d.round; render(); return; }
   if(d.pickme){ me=d.pickme; ls.set("ladder-me",me); search=""; roundView=null; document.activeElement?.blur?.(); render(); return; }
   if(d.csv){ const id=d.csv; const sx=id===viewSid&&SESS?SESS:await store.getSession(id); if(!sx){toast("Couldn't load that session.");return} openDuprExport(sx); return; }
   if(d.open){ viewSid=d.open; roundView=null; store.watch(viewSid); tab="courts"; render(); return; }
   if(d.enter||d.edit){ const k=d.enter||d.edit; const sc=SESS.scores?.[k]; modal={kind:"score",k,r:+d.r,ci:+d.ci,gi:+d.gi,a:sc?String(sc.a):"",b:sc?String(sc.b):"",host:!!d.edit}; renderModal(); setTimeout(()=>$("#sc-a")?.focus(),0); return; }
   if(d.step){ const side=d.step; const cur=modal[side]===""?(+d.d>0?(SESS.target||15)-1:0):+modal[side]; modal[side]=String(Math.max(0,cur+(+d.d))); renderModal(); return; }
-  if(d.here){ const id=d.here; await saveBoth(x=>{ const h=new Set(x.here||[]); h.has(id)?h.delete(id):h.add(id); x.here=[...h]; }); return; }
+  if(d.here){ const id=d.here; await saveBoth(x=>{ const on=hereIds(x).includes(id); const h=new Set(x.here||[]), aw=new Set(x.away||[]);
+      if(on){ h.delete(id); if(x.selfdupr?.[id]?.rating!=null) aw.add(id); } else { h.add(id); aw.delete(id); }
+      x.here=[...h]; x.away=[...aw]; }); return; }
   if(d.swap){ const pid=d.swap, ci=+d.ci;
     if(!swapPick){ swapPick={pid,ci}; render(); return; }
     if(swapPick.pid===pid){ swapPick=null; render(); return; }
@@ -854,14 +1096,20 @@ document.addEventListener("click",async e=>{
     return; }
 
   const a=d.act; if(!a) return;
+  if(a==="daylight"){ dayOn=!dayOn; ls.set("atp-outdoor",dayOn?"1":"0"); applyDay(); render(); return; }
   if(a==="closeModal"){ modal=null; renderModal(); return; }
-  if(a==="createSeries"){ try{ await store.saveSeries(clone(SERIES_DEFAULT)); tab="host"; render(); toast("Set up. Add players under Host."); }catch(e){ toast("Couldn't create it. Check the Firestore rules are published."); } return; }
+  if(a==="createSeries"){ try{ await store.saveSeries(clone(SERIES_DEFAULT)); tab="host"; render(); toast("Set up. Start a session on the Setup tab."); }catch(e){ toast("Couldn't create it. Check the Firestore rules are published."); } return; }
   if(a==="toCurrent"){ viewSid=SERIES.current; roundView=null; store.watch(viewSid); render(); return; }
   if(a==="clearMe"){ me=""; search=""; ls.del("ladder-me"); render(); return; }
   if(a==="swapMode"){ swapMode=!swapMode; swapPick=null; render(); return; }
+  if(a==="demoCheckin"){ const x=clone(SESS); const R={}; Object.entries(x.players&&Object.keys(x.players).length?x.players:x.roster).forEach(([id,p])=>R[id]={name:p.name,dupr:p.dupr,rating:null});
+    const ids=Object.keys(R); x.status="checkin"; x.roster=R; x.players={}; x.courts={}; x.scores={}; x.here=[]; x.away=[]; x.selfdupr={}; delete x.startedAt;
+    ids.slice(0,12).forEach((id,i)=>{ x.selfdupr[id]={rating:+(4.9-i*0.11).toFixed(3),at:Date.now()-(20-i)*60000}; });
+    R[ids[27]].dupr="";
+    await store.saveSession(x); await saveSeries(y=>{ y.sessions[x.id]=sessSummary(x); }); tab="players"; ls.set("ladder-tab",tab); render(); toast("Check-in demo: 12 of 30 checked in."); return; }
   if(a==="demoReset"){ armed(t,"Tap again to reset",()=>{ store.reset(); roundView=null; toast("Demo reset."); }); return; }
   if(a==="showLogin"){ modal={kind:"login"}; loginMsg=""; renderModal(); setTimeout(()=>$("#lg-email")?.focus(),0); return; }
-  if(a==="logout"){ swapMode=false; swapPick=null; if(tab==="host") tab="courts";
+  if(a==="logout"){ swapMode=false; swapPick=null; if(tab==="host"||tab==="live") tab="courts";
     if(MODE==="demo"){ isHost=false; ls.del("dupr-demo-host"); render(); toast("Logged out."); return; }
     store.A.signOut(store.auth); toast("Logged out."); return; }
   if(a==="forgot"&&MODE==="demo"){ loginMsg="In the demo the password is demo."; renderModal(); return; }
@@ -869,6 +1117,14 @@ document.addEventListener("click",async e=>{
     store.A.sendPasswordResetEmail(store.auth,em).then(()=>{loginMsg="Password reset email sent.";renderModal()}).catch(()=>{loginMsg="Couldn't send the reset email. Check the address.";renderModal()}); return; }
 
   // score entry
+  if(a==="clearPeople"){ armed(t,"Tap again to clear",async()=>{ await saveSeries(y=>{ y.people={}; }); toast("Saved players cleared."); }); return; }
+  if(a==="selfBack"){ modal.confirm=false; modal.err=""; renderModal(); return; }
+  if(a==="selfSave"){ const m=modal, p=effP(SESS,m.pid), v={at:Date.now()};
+    if(!p.dupr&&m.d) v.dupr=m.d; if(p.rating==null&&m.r) v.rating=Math.round(Number(m.r)*1000)/1000;
+    m.busy=true; renderModal();
+    try{ await store.selfDupr(viewSid,m.pid,v); const ck=v.rating!=null; if(ck){ me=m.pid; ls.set("ladder-me",me); plSearch=""; } modal=null; renderModal(); render(); toast(ck?"You're checked in. See you on court!":"Saved. Thanks!"); }
+    catch(err){ m.busy=false; m.err=err.code==="taken"?"Details were already added for this player. Ask the host if they're wrong.":"Couldn't save. Check your connection and try again."; renderModal(); }
+    return; }
   if(a==="scoreNext"){ modal.confirm=true; modal.err=""; renderModal(); return; }
   if(a==="scoreBack"){ modal.confirm=false; renderModal(); return; }
   if(a==="scoreSubmit"){
@@ -889,24 +1145,38 @@ document.addEventListener("click",async e=>{
     await store.saveSession(sess);
     await saveSeries(x=>{ x.sessions[id]=sessSummary(sess); x.current=id; });
     viewSid=id; store.watch(id); toast("Check-in open."); return; }
-  if(a==="allOn"){ await saveBoth(x=>{ x.here=Object.keys(x.roster||{}); }); toast("Everyone ticked."); return; }
-  if(a==="allOff"){ armed(t,"Tap again to untick everyone",()=>saveBoth(x=>{x.here=[];})); return; }
+  if(a==="allOn"){ await saveBoth(x=>{ x.here=Object.keys(x.roster||{}); x.away=[]; }); toast("Everyone ticked."); return; }
+  if(a==="allOff"){ armed(t,"Tap again to untick everyone",()=>saveBoth(x=>{x.here=[]; x.away=Object.keys(x.selfdupr||{});})); return; }
   if(a==="cancelNight"){ armed(t,"Tap again to cancel",async()=>{ const id=SESS.id; await saveSeries(x=>{ delete x.sessions[id]; if(x.current===id) x.current=null; }); viewSid=null; store.watch(null); toast("Session cancelled."); }); return; }
-  if(a==="makeCourts"){ const x=clone(SESS); const plan=makeRound1(x,SERIES); if(!plan.ok){toast(plan.why);return}
-    await store.saveSession(x); await saveSeries(y=>{ y.sessions[x.id]=sessSummary(x); });
+  if(a==="makeCourts"){ const x=clone(SESS); const plan=makeRound1(x,SERIES); if(!plan.ok){toast(plan.why);return} x.startedAt=Date.now();
+    await store.saveSession(x); await saveSeries(y=>{ y.sessions[x.id]=sessSummary(x); rememberPlayers(y,x); });
     tab="courts"; ls.set("ladder-tab",tab); roundView=1; render(); toast("Round 1 courts are up."); return; }
   if(a==="backCheckin"){ const n=Object.keys(SESS.scores||{}).length;
     armed(t,n?`Clears ${n} scores. Tap again`:"Tap again to start again",async()=>{ await saveBoth(x=>{ x.status="checkin"; x.courts={}; x.scores={}; }); swapMode=false; swapPick=null; roundView=null; render(); toast("Cleared. Back to check-in."); }); return; }
   if(a==="finish"){ const p=roundComplete(SESS,2);
-    armed(t,p.complete?"Tap again to finish":`${p.total-p.done} games unscored. Tap again to finish`,async()=>{ await saveBoth(x=>{x.status="done";}); tab="courts"; roundView=2; render(); toast("Session finished."); }); return; }
+    armed(t,p.complete?"Tap again to finish":`${p.total-p.done} games unscored. Tap again to finish`,async()=>{ await saveBoth(x=>{x.status="done";}); await saveSeries(y=>rememberPlayers(y,SESS)); tab="courts"; roundView=2; render(); toast("Session finished."); }); return; }
   if(a==="reopen"){ await saveBoth(x=>{x.status="r1";}); return; }
-  if(a==="demoFill"){ const r=roundComplete(SESS,1).complete?2:1; await saveSession(x=>{ courtsOf(x,r).forEach((c,ci)=>c&&gamesFor(c).forEach((g,gi)=>{ const k=gkey(r,ci,gi); if(x.scores[k]) return; const T=+x.target||15, l=Math.floor(Math.random()*(T-1)); x.scores[k]=Math.random()<.5?{a:T,b:l}:{a:l,b:T}; })); }); toast("Test scores added."); return; }
+  if(a==="demoFill"){ const r=roundComplete(SESS,1).complete?2:1; await saveSession(x=>{ courtsOf(x,r).forEach((c,ci)=>c&&gamesFor(c).forEach((g,gi)=>{ const k=gkey(r,ci,gi); if(x.scores[k]) return; const T=+x.target||15, l=Math.floor(Math.random()*(T-1)); x.scores[k]=Math.random()<.5?{a:T,b:l,at:Date.now()}:{a:l,b:T,at:Date.now()}; })); }); toast("Test scores added."); return; }
   if(a==="exportDupr"){ openDuprExport(SESS); return; }
 
   // players
   if(a==="csvWeek"){ const r=importCsv($("#csvWeek")?.value||""); if(r.error){toast(r.error);return}
-    const go=async()=>{ await saveBoth(x=>{ x.roster=r.players; x.here=r.ids; }); toast(`${r.ids.length} players loaded and checked in.`); };
+    const go=async()=>{ await saveBoth(x=>{ x.roster=r.players; x.here=[]; x.away=[]; x.selfdupr={}; }); toast(`${r.ids.length} players loaded. They check in by entering their rating.${r.filled?` ${r.filled} DUPR IDs filled in from saved players.`:""}`); };
     if(Object.keys(SESS.roster||{}).length) armed(t,"Replaces this week's list. Tap again",go); else await go(); return; }
+  if(a==="ocrUse"){ const L=ocrLines($("#ocr-t")?.value||modal.text||""); if(!L.length){ toast("No names to add."); return; }
+    const mode=t.dataset.mode;
+    const go=async()=>{ let filled=0;
+      await saveBoth(x=>{
+        if(mode==="replace"){ x.roster={}; x.here=[]; x.away=[]; x.selfdupr={}; }
+        x.roster=x.roster||{};
+        const byKey={}; Object.entries(x.roster).forEach(([id,p])=>byKey[personKey(p.name)]=id);
+        L.forEach(l=>{ const k=personKey(l.name); let id=byKey[k];
+          if(id){ const p=x.roster[id]; if(!p.dupr&&l.dupr) p.dupr=l.dupr; }
+          else { id=uid(); x.roster[id]={name:l.name,dupr:l.dupr||"",rating:null}; byKey[k]=id; }
+          if(l.dupr) filled++; });
+      });
+      modal=null; renderModal(); toast(`${L.length} players added. ${filled} matched to saved players. They check in by entering their rating.`); };
+    if(mode==="replace"&&Object.keys(SESS.roster||{}).length) armed(t,"Replaces this week's list. Tap again",go); else await go(); return; }
   if(a==="copyText"){ const ta=$("#mtext"); try{ await navigator.clipboard.writeText(ta.value); toast("Copied."); }catch(_){ ta.focus(); ta.select(); toast("Selected. Press Ctrl+C or Cmd+C to copy."); } return; }
   if(a==="downloadText"){ const name=modal.file||"export.csv", text=modal.text;
     const dl = window.claude?.use ? await window.claude.use("downloads").catch(()=>null) : null;
@@ -917,6 +1187,11 @@ document.addEventListener("click",async e=>{
 document.addEventListener("input",e=>{
   const t=e.target;
   if(t.id==="q"){ search=t.value; if(search) { me=""; } render(); return; }
+  if(t.id==="ocr-t"){ modal.text=t.value; const pv=$("#ocr-prev"); if(pv) pv.innerHTML=ocrPreview(t.value); return; }
+  if(t.id==="ah-n"){ const q=personKey(t.value), box=$("#ah-list"); if(!box) return;
+    const ppl=Object.entries(SERIES.people||{}).filter(([k])=>q&&k.includes(q)).sort((a,b)=>(b[0].startsWith(q)-a[0].startsWith(q))||a[0].localeCompare(b[0])).slice(0,6);
+    box.innerHTML=ppl.length?`<div class="qlist" role="listbox">${ppl.map(([k,p])=>`<button type="button" role="option" data-person="${esc(k)}">${hiName(p.name,q)} <span class="dupr">· ${esc(p.dupr)}</span></button>`).join("")}</div>`:""; return; }
+  if(t.id==="plq"){ plSearch=t.value; render(); return; }
   if(t.id==="hq"){ hostSearch=t.value; render(); return; }
   if(t.id==="sc-a"||t.id==="sc-b"){ modal[t.id.slice(3)]=t.value.replace(/\D/g,"").slice(0,2); renderModal(); const el=document.getElementById(t.id); el.focus(); const L=el.value.length; try{el.setSelectionRange(L,L)}catch(_){} return; }
 });
@@ -924,9 +1199,24 @@ document.addEventListener("change",async e=>{
   const t=e.target;
   if(t.id==="dateMode"){ dateMode=t.value; t.blur(); render(); if(dateMode==="pick") setTimeout(()=>{ const d=$("#newDate"); if(d){ d.focus(); try{ d.showPicker(); }catch(_){} } },0); return; }
   if(t.id==="newDate"){ pickDate=t.value; return; }
+  if(t.id==="shotFile"&&t.files?.length){ const files=[...t.files]; t.value="";
+    const prev=modal?.kind==="ocr"?(modal.text||""):"";
+    modal={kind:"ocr",busy:true,prog:0,stage:"Starting…",text:prev}; renderModal();
+    try{
+      let names=[];
+      for(let i=0;i<files.length;i++){
+        modal.stage=files.length>1?`Screenshot ${i+1} of ${files.length}`:"Reading the screenshot"; renderModal();
+        const txt=await ocrImage(files[i],pr=>{ if(modal?.kind==="ocr"){ modal.prog=pr; const b=document.querySelector(".pbar i"); if(b) b.style.width=Math.round(pr*100)+"%"; } });
+        names=names.concat(namesFromText(txt));
+      }
+      const have=new Set(prev.split("\n").map(x=>personKey(x.replace(/\s+[1-8][.,]\d+$/,""))).filter(Boolean));
+      names=names.filter(n=>{ const k=personKey(n.replace(/\s+[1-8][.,]\d+$/,"")); if(have.has(k)) return false; have.add(k); return true; });
+      modal={kind:"ocr",text:[prev.trim(),names.join("\n")].filter(Boolean).join("\n"),err:names.length?"":"Couldn't find any names in that picture. Try a closer screenshot of just the names."};
+    }catch(e){ console.error(e); modal={kind:"ocr",text:prev,err:"Couldn't read the screenshot here. Check your internet connection (the text reader loads the first time) and try again, or type the names in the box."}; }
+    renderModal(); return; }
   if(t.id==="csvFile"&&t.files?.[0]){ const f=t.files[0];
     if(/\.xlsx?$/i.test(f.name)){ toast("That's an Excel file. Save it as CSV first, or open it and copy the rows in."); t.value=""; return; }
-    const txt=await f.text(); const ta=$("#csvWeek"); if(ta){ ta.value=txt; } t.value=""; toast(`Loaded ${f.name}. Press Check in this list.`); return; }
+    const txt=await f.text(); const ta=$("#csvWeek"); if(ta){ ta.value=txt; } t.value=""; toast(`Loaded ${f.name}. Press Load this list.`); return; }
   if(t.dataset.rf){ const id=t.dataset.rid, f=t.dataset.rf; let v=t.value.trim();
     if(f==="dupr") v=v.toUpperCase();
     if(f==="rating"){ const n=parseFloat(v.replace(",",".")); v = v===""?null:(validRating(n)?Math.round(n*1000)/1000:undefined); if(v===undefined){ toast("Rating must be between 1.000 and 8.000."); render(); return; } }
@@ -934,8 +1224,38 @@ document.addEventListener("change",async e=>{
 });
 document.addEventListener("submit",async e=>{
   e.preventDefault(); const f=e.target;
+  if(f.id==="peditForm"){ const m=modal;
+    const n=$("#pe-n").value.trim().replace(/\s+/g," "), dv=cleanDupr($("#pe-d").value), rv=$("#pe-r").value.trim().replace(",",".");
+    m.n=n; m.d=dv; m.r=rv; m.err="";
+    if(!n) m.err="Enter a name.";
+    else if(dv&&!validDupr(dv)) m.err="A DUPR ID is 4 to 12 letters and numbers.";
+    else if(rv&&!validRating(parseFloat(rv))) m.err="A DUPR rating is between 1.000 and 8.000.";
+    if(m.err){ renderModal(); return; }
+    const rating=rv?Math.round(parseFloat(rv)*1000)/1000:null, pid=m.pid;
+    m.busy=true; renderModal();
+    try{
+      await saveBoth(x=>{
+        const v={name:n,dupr:dv,rating};
+        if(x.roster?.[pid]) x.roster[pid]={...x.roster[pid],...v};
+        if(x.players?.[pid]) x.players[pid]={...x.players[pid],...v};
+        if(x.selfdupr?.[pid]) delete x.selfdupr[pid];   // the host's values replace anything the player typed
+      });
+      if(dv) await saveSeries(y=>{ y.people=y.people||{}; y.people[personKey(n)]={name:n,dupr:dv,rating,at:SESS.date}; });
+      modal=null; renderModal(); toast(`${n} updated.`);
+    }catch(e){ m.busy=false; m.err="Couldn't save. Check your connection and try again."; renderModal(); }
+    return; }
+  if(f.id==="selfForm"){ const m=modal, p=effP(SESS,m.pid);
+    const dv=$("#sf-d")?cleanDupr($("#sf-d").value):"", rv=$("#sf-r")?$("#sf-r").value.trim().replace(",","."):"";
+    m.d=dv; m.r=rv; m.err="";
+    if(!p.dupr&&dv&&!validDupr(dv)) m.err="A DUPR ID is 4 to 12 letters and numbers, e.g. 4K9XJ2.";
+    else if($("#sf-r")&&!rv) m.err="Enter today's DUPR rating to check in.";
+    else if(p.rating==null&&rv&&!validRating(parseFloat(rv))) m.err="Your DUPR rating is between 1.000 and 8.000.";
+    else if(!dv&&!rv) m.err="Fill in your DUPR ID.";
+    else { m.r=rv?String(parseFloat(rv)):""; m.confirm=true; }
+    renderModal(); return; }
   if(f.id==="addHere"){
     const name=$("#ah-n").value.trim(); if(!name) return;
+    if(!$("#ah-d").value.trim()){ const pp=SERIES.people?.[personKey(name)]; if(pp?.dupr) $("#ah-d").value=pp.dupr; }
     const r=parseFloat(($("#ah-r").value||"").replace(",",".")); const id=uid();
     await saveBoth(x=>{ x.roster=x.roster||{}; x.roster[id]={name,dupr:$("#ah-d").value.trim().toUpperCase(),rating:validRating(r)?Math.round(r*1000)/1000:null}; x.here=[...new Set([...(x.here||[]),id])]; });
     toast(`${name} added and checked in.`); return; }
@@ -958,6 +1278,91 @@ document.addEventListener("keydown",e=>{
 
 /* ---------- CSV ---------- */
 const csvCell=v=>{ const s=String(v??""); return /[",\n]/.test(s)?`"${s.replace(/"/g,'""')}"`:s; };
+/* ---------- Names from a screenshot (text reading runs in the browser; nothing is uploaded) ---------- */
+/* Tesseract.js 5.1.1 is served from this site's own ocr/ folder, so no outside code is loaded. */
+const ocrUrl=f=>new URL("ocr/"+f, location.href).href;
+const OWN_SITE=/(^|\.)atppickleballclub\.com\.au$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const CDN="https://cdn.jsdelivr.net/npm/";   // only used by the Claude demo page, which can't host the reader files
+const OCR = window.OCR_PATHS || (OWN_SITE
+  ? { lib:ocrUrl("tesseract.esm.min.js"), workerPath:ocrUrl("worker.min.js"), corePath:ocrUrl("core"), langPath:ocrUrl("lang") }
+  : { lib:CDN+"tesseract.js@5.1.1/dist/tesseract.esm.min.js", workerPath:CDN+"tesseract.js@5.1.1/dist/worker.min.js", corePath:CDN+"tesseract.js-core@5.1.1", langPath:CDN+"@tesseract.js-data/eng@1.0.0/4.0.0_best_int" });
+let ocrWorker=null;
+async function ocrImage(file, onProg){
+  if(!ocrWorker){
+    const T=(await import(OCR.lib)).default;
+    ocrWorker=await T.createWorker("eng",1,{workerPath:OCR.workerPath,corePath:OCR.corePath,langPath:OCR.langPath,
+      logger:m=>{ if(m.status==="recognizing text") onProg?.(m.progress); }});
+  }
+  // Clean the picture up first: grey, dark screenshots flipped to dark-on-light, small ones enlarged.
+  const bmp=await createImageBitmap(file);
+  const k=bmp.width<1100?2:1, c=document.createElement("canvas"); c.width=bmp.width*k; c.height=bmp.height*k;
+  const g=c.getContext("2d"); g.imageSmoothingQuality="high"; g.drawImage(bmp,0,0,c.width,c.height);
+  const d=g.getImageData(0,0,c.width,c.height), px=d.data; let sum=0;
+  for(let i=0;i<px.length;i+=4){ const y=0.299*px[i]+0.587*px[i+1]+0.114*px[i+2]; px[i]=px[i+1]=px[i+2]=y; sum+=y; }
+  if(sum/(px.length/4)<128) for(let i=0;i<px.length;i+=4){ px[i]=px[i+1]=px[i+2]=255-px[i]; }
+  g.putImageData(d,0,0);
+  const r=await ocrWorker.recognize(c);
+  return r.data.text||"";
+}
+const OCR_SKIP=/^(going|attending|attendees?|participants?|players?|waitlist(ed)?|wait list|paid|unpaid|host(ed)?|organi[sz]er|co-?host|admin|guest|member|members|checked in|check in|rsvp|message|chat|follow(ing)?|invite|share|join(ed)?|spots?|full|cancel(led)?|see all|view all|more|today|yesterday|reply|search|sort|filter|edit|done|back|next|events?|dupr|rating|session|ladder|pickleball|atp)$/i;
+const OCR_NOISE=/\b(am|pm|mins?|hrs?|ago|guests?|hosts?|co-?host|paid|unpaid|you|going|attending|spots?|left|remaining|waitlist(ed)?|full|joined|checked|confirmed|pending|more|others?|organi[sz]er|admin|members?|participants?|attendees?|players?|rsvp|yes|no|maybe)\b/gi;
+/* One name per line from OCR text. A rating like 3.85 on the same line is kept. */
+function namesFromText(txt){
+  const out=[], seen=new Set();
+  txt.split(/\r?\n/).forEach(line=>{
+    let L=line.replace(/[|•·●○◦►▶✓✔☑︎★☆@#_*=<>«»\[\]{}()]/g," ").replace(/\s+/g," ").trim();
+    const rm=L.match(/\b([1-8][.,]\d{2,3})\b/); const rating=rm?parseFloat(rm[1].replace(",",".")):null;
+    L=L.replace(/\b\d[\d.,:\/%-]*\b/g," ").replace(OCR_NOISE," ").replace(/[^A-Za-zÀ-ÿ' .-]/g," ").replace(/\s+/g," ").trim().replace(/^[-.' ]+|[-.' ]+$/g,"");
+    if(!L||OCR_SKIP.test(L)) return;
+    const words=L.split(" ").filter(w=>/[A-Za-zÀ-ÿ]{2,}/.test(w)||/^[A-Z]\.?$/.test(w));
+    if(!words.length||words.length>4) return;
+    if(!/^[A-ZÀ-Ý]/.test(words[0])&&words.length===1) return;   // stray lower-case word
+    const name=words.map(w=>w.length>2&&w===w.toUpperCase()?w[0]+w.slice(1).toLowerCase():w).map(w=>w[0].toUpperCase()+w.slice(1)).join(" ");
+    if(name.replace(/[^A-Za-zÀ-ÿ]/g,"").length<3) return;
+    const key=personKey(name); if(seen.has(key)) return; seen.add(key);
+    out.push(rating&&validRating(rating)?`${name} ${rating.toFixed(3)}`:name);
+  });
+  return out;
+}
+function lev(a,b){ const m=a.length,n=b.length; if(!m) return n; if(!n) return m; let prev=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){ const cur=[i]; for(let j=1;j<=n;j++) cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1)); prev=cur; } return prev[n]; }
+/* Match a read name to a saved player: exact, then a close spelling, then first name + last initial. */
+function matchSaved(name){
+  const P=SERIES?.people||{}, k=personKey(name); if(P[k]) return {p:P[k],how:"exact"};
+  let best=null, bd=99;
+  for(const [kk,p] of Object.entries(P)){ const d=lev(k,kk); if(d<bd){bd=d;best=p;} }
+  if(best && bd<=Math.max(1,Math.floor(k.length/8))) return {p:best,how:"close"};
+  const [f,...rest]=k.split(" "), li=rest.length?rest[rest.length-1][0]:null;
+  if(li){ const c=Object.entries(P).filter(([kk])=>{ const [ff,...rr]=kk.split(" "); return ff===f && rr.length && rr[rr.length-1][0]===li; }); if(c.length===1) return {p:c[0][1],how:"short"}; }
+  return null;
+}
+function ocrLines(text){ return text.split(/\n/).map(l=>l.trim()).filter(Boolean).map(l=>{
+  const m=l.match(/^(.*?)[\s,]+([1-8][.,]\d{1,3})$/); const name=(m?m[1]:l).trim(), r=m?parseFloat(m[2].replace(",",".")):null;
+  const hit=matchSaved(name); return {name:hit?hit.p.name:name, typed:name, dupr:hit?.p.dupr||"", rating:r??(hit?.p.rating??null), how:hit?.how||"new", rFrom:r!=null?"shot":hit?.p.rating!=null?"saved":""}; }); }
+function ocrPreview(text){
+  const L=ocrLines(text); if(!L.length) return `<p class="dupr">No names yet.</p>`;
+  const known=L.filter(x=>x.dupr).length;
+  return `<p class="dupr" style="margin:0 0 6px">${L.length} names · ${known} matched to saved players · ${L.length-known} new</p>
+   <div class="ocrlist">${L.map(x=>`<div class="ocrrow ${x.dupr?"":"new"}"><span class="nm">${esc(x.name)}${x.how==="close"||x.how==="short"?` <span class="dupr">(read as “${esc(x.typed)}”)</span>`:""}</span>
+     <span class="mono">${x.dupr?esc(x.dupr):`<span class="missing">No ID</span>`}</span></div>`).join("")}</div>`;
+}
+function ocrModal(){
+  const m=modal;
+  if(m.busy) return `<div class="modal-bg"><div class="modal" role="dialog" aria-modal="true"><h2>Reading names…</h2>
+    <p class="muted">${esc(m.stage||"")}</p><div class="pbar"><i style="width:${Math.round((m.prog||0)*100)}%"></i></div>
+    <p class="dupr">The first time takes a little longer while the text reader loads.</p></div></div>`;
+  const hasList=Object.keys(SESS.roster||{}).length>0;
+  return `<div class="modal-bg"><div class="modal wide" role="dialog" aria-modal="true"><h2>Names from your screenshot</h2>
+    <p class="muted" style="margin-top:0">Check the list. Fix any spelling and delete anything that isn't a player, one name per line.</p>
+    ${m.err?`<div class="msg bad">${esc(m.err)}</div>`:""}
+    <div class="ocrgrid"><textarea id="ocr-t" data-keep spellcheck="false">${esc(m.text||"")}</textarea><div id="ocr-prev">${ocrPreview(m.text||"")}</div></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn primary" data-act="ocrUse" data-mode="replace">${hasList?"Replace this week's list":"Use these players"}</button>
+      ${hasList?`<button class="btn" data-act="ocrUse" data-mode="add">Add to this week's list</button>`:""}
+      <label class="btn ghost" for="shotFile" style="cursor:pointer">Add another screenshot</label>
+      <button class="btn ghost" data-act="closeModal">Cancel</button></div>
+    <p class="dupr" style="margin-bottom:0">This sets up this week's list. Each player then checks in by entering today's rating on the Players tab.</p></div></div>`;
+}
 function parseCsv(txt){
   const rows=[]; let row=[], cell="", q=false;
   const delim = (txt.split("\n")[0].match(/\t/g)||[]).length > (txt.split("\n")[0].match(/,/g)||[]).length ? "\t" : ",";
@@ -982,10 +1387,11 @@ function importCsv(txt){
     const name=(iName>=0?r[iName]:`${r[iFirst]||""} ${iLast>=0?r[iLast]||"":""}`).trim(); if(!name) return;
     const dupr=iDupr>=0?(r[iDupr]||"").trim().toUpperCase():""; const rr=iRat>=0?parseFloat(String(r[iRat]).replace(",",".")):NaN; 
     const id=(dupr&&byDupr[dupr.toUpperCase()])||byName[name.toLowerCase()];
-    if(id){ const p=players[id]; if(dupr) p.dupr=dupr; if(!isNaN(rr)) p.rating=Math.round(rr*1000)/1000; updated++; ids.push(id); }
-    else { const nid=uid(); players[nid]={name,dupr,rating:isNaN(rr)||!validRating(rr)?null:Math.round(rr*1000)/1000}; byName[name.toLowerCase()]=nid; if(dupr) byDupr[dupr.toUpperCase()]=nid; added++; ids.push(nid); }
+    if(id){ const p=players[id]; if(dupr) p.dupr=dupr; updated++; ids.push(id); }
+    else { const nid=uid(); players[nid]={name,dupr,rating:null}; byName[name.toLowerCase()]=nid; if(dupr) byDupr[dupr.toUpperCase()]=nid; added++; ids.push(nid); }
   });
-  return {players,added,updated,ids:[...new Set(ids)]};
+  let filled=0; Object.values(players).forEach(p=>{ if(!p.dupr){ const pp=SERIES?.people?.[personKey(p.name)]; if(pp?.dupr){ p.dupr=pp.dupr; filled++; } } });
+  return {players,added,updated,filled,ids:[...new Set(ids)]};
 }
 function openDuprExport(sx){ const r=duprCsv(sx);
   modal={kind:"text",title:`Results for DUPR · ${shortDate(sx.date)}`,note:`${r.games} games in DUPR's match upload format. Upload it in DUPR: Clubs → your club → Matches → Add Matches → Import Matches via CSV.${r.missing.length?` Missing DUPR ID: ${r.missing.join(", ")}. Add them under Players first, or DUPR will reject those games.`:""}`,text:r.text,file:`atp-dupr-session-${sx.date}.csv`}; renderModal(); }
@@ -995,7 +1401,7 @@ function duprCsv(s){
   const out=[head]; const ev=`ATP ${SERIES?.name||"DUPR Session"}`; const missing=new Set();
   [1,2].forEach(r=>(s.courts?.r1?courtsOf(s,r):[]).forEach((c,ci)=>c&&gamesFor(c).forEach((g,gi)=>{
     const sc=s.scores?.[gkey(r,ci,gi)]; if(!sc) return;
-    const P=p=>{ const x=s.players[p]||{}; if(!x.dupr) missing.add(x.name||p); return [x.name||"",x.dupr||"",""]; };
+    const P=p=>{ const x=effP(s,p); if(!x.dupr) missing.add(x.name||p); return [x.name||"",x.dupr||"",""]; };
     out.push(["D","Rally",ev,s.date,...P(g.a[0]),...P(g.a[1]),...P(g.b[0]),...P(g.b[1]),sc.a,sc.b,"","","","","","","",""]);
   })));
   return {text:out.map(r=>r.map(csvCell).join(",")).join("\n"), games:out.length-1, missing:[...missing]};
@@ -1020,7 +1426,8 @@ async function boot(){
     viewSid=db?.series?.current||null; store.watch(viewSid);
   }
 }
-boot();
+applyDay();
+boot().then(()=>{ if(location.hash==="#login"&&!isHost){ modal={kind:"login"}; loginMsg=""; renderModal(); setTimeout(()=>$("#lg-email")?.focus(),0); } });
 </script>
 </body>
 </html>
