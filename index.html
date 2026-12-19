@@ -249,6 +249,7 @@ td input{min-height:34px;padding:4px 8px}
 .hist .grow{flex:1;color:var(--muted)}
 
 .modal-bg{position:fixed;inset:0;z-index:50;background:rgba(2,8,20,.72);display:grid;place-items:center;padding:16px}
+@media (max-width:700px){ .modal-bg{place-items:start center;bottom:auto;height:100%;padding:10px;overflow:auto} .modal{max-height:calc(100% - 4px)} }
 .modal{background:var(--surface);border:1px solid var(--line);border-radius:16px;width:min(100%,460px);max-height:calc(100% - 20px);overflow:auto;padding:18px}
 .modal.wide{width:min(100%,720px)}
 .modal h2{font-family:var(--display);font-weight:800;font-size:22px;text-transform:uppercase;margin:0 0 2px}
@@ -986,8 +987,17 @@ function settingsCard(){
 }
 
 /* ---------- modals ---------- */
+/* Phones: when the keyboard opens, shrink the pop-up area to the part of the screen that's still visible. */
+function fitModal(){
+  const bg=document.querySelector("#modal .modal-bg"), vv=window.visualViewport; if(!bg) return;
+  if(!vv||!matchMedia("(max-width:700px)").matches){ bg.style.top=bg.style.height=""; return; }
+  bg.style.top=vv.offsetTop+"px"; bg.style.height=vv.height+"px";
+  const f=document.activeElement; if(f&&bg.contains(f)&&f.matches("input,textarea")) f.scrollIntoView({block:"nearest"});
+}
+if(window.visualViewport){ visualViewport.addEventListener("resize",fitModal); visualViewport.addEventListener("scroll",fitModal); }
+document.addEventListener("focusin",e=>{ if(e.target.closest?.("#modal")) setTimeout(fitModal,350); });
 function renderModal(){
-  const el=$("#modal");
+  const el=$("#modal"); setTimeout(fitModal,0);
   if(!modal){ el.innerHTML=""; return; }
   if(modal.kind==="score") el.innerHTML=scoreModal();
   else if(modal.kind==="text") el.innerHTML=`<div class="modal-bg" data-close><div class="modal wide" role="dialog" aria-modal="true"><h2>${esc(modal.title)}</h2><p class="muted">${esc(modal.note||"")}</p><textarea id="mtext" readonly style="min-height:260px">${esc(modal.text)}</textarea><div class="row" style="margin-top:10px"><button class="btn primary" data-act="copyText">Copy</button><button class="btn" data-act="downloadText">Download CSV</button><button class="btn ghost" data-act="closeModal">Close</button></div></div></div>`;
@@ -1022,8 +1032,8 @@ function selfModal(){
   return `<div class="modal-bg" data-close><div class="modal" role="dialog" aria-modal="true"><h2>${needR?"Check in":"Add your DUPR ID"}</h2>
     <p class="muted">${esc(p.name)} · ${needR?"enter today's DUPR doubles rating from the DUPR app. Saving it checks you in.":"copy it from your profile in the DUPR app."}</p>
     <form id="selfForm" novalidate style="display:grid;gap:10px">
-      ${needD?`<label class="f">DUPR ID${needR?" (if you know it)":""}<input id="sf-d" data-keep type="text" autocomplete="off" autocapitalize="characters" value="${esc(m.d||"")}" placeholder="e.g. 4K9XJ2"></label>`:""}
-      ${needR?`<label class="f">DUPR doubles rating<input id="sf-r" data-keep type="text" inputmode="decimal" autocomplete="off" value="${esc(m.r||"")}" placeholder="e.g. 3.847"></label>`:""}
+      ${needR?`<label class="f">DUPR doubles rating<input id="sf-r" data-keep type="text" inputmode="decimal" enterkeyhint="${needD?"next":"done"}" autocomplete="off" value="${esc(m.r||"")}" placeholder="e.g. 3.847"></label>`:""}
+      ${needD?`<label class="f">DUPR ID${needR?" (if you know it)":""}<input id="sf-d" data-keep type="text" autocomplete="off" autocapitalize="characters" enterkeyhint="done" value="${esc(m.d||"")}" placeholder="e.g. 4K9XJ2"></label>`:""}
       <div class="msg bad">${esc(m.err||"")}</div>
       <div class="row"><button class="btn primary" type="submit">Next</button><button class="btn ghost" type="button" data-act="closeModal">Cancel</button></div>
     </form></div></div>`;
@@ -1080,7 +1090,7 @@ document.addEventListener("click",async e=>{
   if(d.person){ const p=SERIES.people?.[d.person]; if(p){ $("#ah-n").value=p.name; $("#ah-d").value=p.dupr||""; const r=$("#ah-r"); if(r){ r.value=""; r.placeholder=p.rating!=null?`Last: ${Number(p.rating).toFixed(3)}`:"Rating"; r.focus(); } } $("#ah-list").innerHTML=""; return; }
   if(d.goto!=null&&t.closest(".bcourt")){ tab="courts"; ls.set("ladder-tab",tab); roundView=+d.gr; render(); setTimeout(()=>document.querySelector(`.court[aria-label="Court ${+d.goto+1}"]`)?.scrollIntoView({behavior:"smooth",block:"start"}),30); return; }
   if(d.pedit&&isHostLike()){ const e=effP(SESS,d.pedit); modal={kind:"pedit",pid:d.pedit,n:e.name,d:e.dupr||"",r:e.rating!=null?Number(e.rating).toFixed(3):""}; renderModal(); setTimeout(()=>$("#pe-n")?.focus(),0); return; }
-  if(d.selfadd){ modal={kind:"self",pid:d.selfadd,d:"",r:""}; renderModal(); setTimeout(()=>($("#sf-d")||$("#sf-r"))?.focus(),0); return; }
+  if(d.selfadd){ modal={kind:"self",pid:d.selfadd,d:"",r:""}; renderModal(); setTimeout(()=>($("#sf-r")||$("#sf-d"))?.focus(),0); return; }
   if(d.plsort){ plSort=d.plsort; render(); return; }
   if(d.round){ roundView=+d.round; render(); return; }
   if(d.pickme){ me=d.pickme; ls.set("ladder-me",me); search=""; roundView=null; document.activeElement?.blur?.(); render(); return; }
