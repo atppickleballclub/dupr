@@ -569,6 +569,7 @@ function render(){
   const nav=document.querySelector(".tabs"); if(nav){ nav.scrollLeft=tx; const act=nav.querySelector('[aria-current="true"]');
     if(act&&(act.offsetLeft<nav.scrollLeft||act.offsetLeft+act.offsetWidth>nav.scrollLeft+nav.clientWidth)) nav.scrollLeft=act.offsetLeft-16; }
   renderModal();
+  document.dispatchEvent(new Event("dupr-render"));
 }
 
 function header(){
@@ -1480,7 +1481,8 @@ async function boot(){
   }
 }
 applyDay();
-boot().then(()=>{ if(location.hash==="#login"&&!isHost){ modal={kind:"login"}; loginMsg=""; renderModal(); setTimeout(()=>$("#lg-email")?.focus(),0); } });
+window.dupr={ isHost:()=>isHost, openLogin:()=>{ modal={kind:"login"}; loginMsg=""; renderModal(); setTimeout(()=>$("#lg-email")?.focus(),0); } };
+boot().then(()=>{ import("./title.js").catch(()=>{}); if(location.hash==="#login"&&!isHost){ modal={kind:"login"}; loginMsg=""; renderModal(); setTimeout(()=>$("#lg-email")?.focus(),0); } });
 </script>
 </body>
 </html>
