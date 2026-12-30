@@ -948,12 +948,8 @@ function checkinCard(s){
   const noId=[...here].filter(id=>R[id]&&!effP(s,id).dupr).map(id=>R[id].name);
   return `<section class="card"><h2>Check-in · ${esc(shortDate(s.date))}</h2>
     <h3 style="margin-top:6px">1. Load players</h3>
-    <p>Load the OpenSports attendee list. Players then check in by entering their rating on the Players tab.</p>
-    <div class="row"><label class="btn small" for="csvFile" style="cursor:pointer">Choose CSV file</label><input id="csvFile" type="file" accept=".csv,text/csv,text/plain" hidden><span class="dupr">or paste it below</span></div>
-    <textarea id="csvWeek" data-keep placeholder="First Name,Last Name,DUPR ID,DUPR Rating" style="margin-top:8px"></textarea>
-    <div class="row" style="margin-top:8px"><button class="btn primary small" data-act="csvWeek">Load this list</button></div>
-    <div class="shotrow"><div><b>No CSV?</b> Use screenshots of the names instead.</div>
-      <label class="btn small" for="shotFile" style="cursor:pointer">Choose screenshot</label><input id="shotFile" type="file" accept="image/*" multiple hidden></div>
+    <p>Take screenshots of the OpenSports attendee list and choose them here. Players then check in by entering their rating on the Players tab.</p>
+    <div class="row"><label class="btn primary small" for="shotFile" style="cursor:pointer">Choose screenshots</label><input id="shotFile" type="file" accept="image/*" multiple hidden></div>
     <h3>2. Check who's here</h3>
     <p>Players tick on when they enter their rating. Tap a name to tick or untick it.</p>
     <div class="plan"><span><b>${here.size}</b> here</span>${plan.ok?plan.sizes.map((z,i)=>`<span>Ct ${i+1}: <b>${z}</b></span>`).join(""):""}</div>
